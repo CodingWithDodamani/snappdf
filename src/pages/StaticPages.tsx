@@ -15,6 +15,7 @@ import {
 type PageKey =
   | 'about' | 'privacy' | 'terms' | 'contact' | 'faq' | 'changelog'
   | 'shortcuts' | 'accessibility' | 'offline' | 'pwa' | 'licenses'
+  | 'disclaimer' | 'cookiePolicy'
 
 const HOSTNAME = 'https://ilike2pdf.pages.dev'
 
@@ -30,6 +31,8 @@ const TITLES: Record<PageKey, { title: string; sub: string; description: string;
   offline: { title: 'Offline Guide', sub: 'Use every tool with no connection.', description: 'iLike2PDF offline guide — install the PWA and use 100+ document tools without an internet connection.', icon: WifiOff },
   pwa: { title: 'Install iLike2PDF', sub: 'Add iLike2PDF to your device like a native app.', description: 'Install iLike2PDF as a Progressive Web App on desktop, iOS, or Android for offline access to all tools.', icon: Download },
   licenses: { title: 'Open-Source Licenses', sub: 'The libraries that power iLike2PDF.', description: 'iLike2PDF open-source licenses — MIT, Apache-2.0, ISC licenses for React, pdf-lib, PDF.js, qrcode, and more.', icon: Scale },
+  disclaimer: { title: 'Disclaimer', sub: 'Important legal information about using iLike2PDF.', description: 'iLike2PDF disclaimer — the tools are provided as-is for educational and utility purposes. No warranty of any kind.', icon: FileText },
+  cookiePolicy: { title: 'Cookie Policy', sub: 'How iLike2PDF uses local storage and caching.', description: 'iLike2PDF cookie policy — we use localStorage for preferences and service worker caching. No third-party cookies.', icon: Lock },
 }
 
 function H2({ children }: { children: ReactNode }) {
@@ -660,6 +663,113 @@ function Terms() {
   )
 }
 
+/* ---------------- DISCLAIMER ---------------- */
+function Disclaimer() {
+  return (
+    <Prose>
+      <H2>No Warranty</H2>
+      <P>
+        iLike2PDF is provided strictly on an "as is" and "as available" basis without warranties of any kind,
+        whether express, implied or statutory. The developers and contributors make no representations or
+        warranties about the accuracy, reliability, completeness or timeliness of the tools, content or results
+        produced by the service.
+      </P>
+      <H2>Use at Your Own Risk</H2>
+      <P>
+        You acknowledge that you use iLike2PDF entirely at your own risk. Because all processing happens
+        client-side in your browser, results may vary depending on your device, browser version, available
+        memory and the specific files you provide. Always maintain backups of important documents before
+        performing any operation.
+      </P>
+      <H2>No Professional Advice</H2>
+      <P>
+        iLike2PDF is a general-purpose utility tool. Nothing on this site or in its tools constitutes legal,
+        financial, medical or any other professional advice. You should not rely on the output of any tool
+        as a substitute for professional judgement.
+      </P>
+      <H2>Third-Party Content</H2>
+      <P>
+        iLike2PDF may contain links to third-party websites or resources. These links are provided for
+        convenience only. The iLike2PDF project has no control over and assumes no responsibility for the
+        content, privacy policies or practices of any third-party sites or services.
+      </P>
+      <H2>Limitation of Liability</H2>
+      <P>
+        To the maximum extent permitted by applicable law, in no event shall the iLike2PDF developers,
+        contributors or affiliates be liable for any indirect, incidental, special, consequential or
+        punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or
+        any loss of data, use, goodwill or other intangible losses resulting from your use of the service.
+      </P>
+      <H2>Open Source</H2>
+      <P>
+        iLike2PDF is open-source software. The source code is publicly available on GitHub. By using the
+        service you acknowledge that the software is provided without warranty and you should review the
+        applicable open-source license for full terms.
+      </P>
+      <P className="text-sm text-ink-500">Last updated: July 2026.</P>
+    </Prose>
+  )
+}
+
+/* ---------------- COOKIE POLICY ---------------- */
+function CookiePolicy() {
+  return (
+    <Prose>
+      <div className="card p-4 not-prose mb-6 border-emerald-500/30 bg-emerald-500/5">
+        <p className="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
+          <Shield className="h-5 w-5" /> The short version
+        </p>
+        <p className="text-sm text-ink-600 dark:text-ink-300 mt-1">
+          iLike2PDF does not use traditional cookies. We use browser localStorage for preferences and a
+          service worker for offline caching. No third-party cookies are set.
+        </p>
+      </div>
+      <H2>What We Store</H2>
+      <P>
+        iLike2PDF uses <code className="font-mono text-brand-500">localStorage</code> — a browser storage
+        mechanism that is not transmitted over the network — to remember your preferences. The following
+        data is stored locally on your device:
+      </P>
+      <UL items={[
+        'Theme preference (light, dark, or system)',
+        'Your recent tools for quick access',
+        'Tool usage statistics (files processed, bytes saved)',
+        'Color history for the Color Converter tool',
+      ]} />
+      <H2>No Traditional Cookies</H2>
+      <P>
+        iLike2PDF does not set any HTTP cookies. There are no session cookies, no tracking cookies and no
+        advertising cookies. The localStorage data described above never leaves your device and is not
+        accessible to any server.
+      </P>
+      <H2>Service Worker & Caching</H2>
+      <P>
+        When you install iLike2PDF as a PWA, a service worker is registered to cache application assets
+        (HTML, CSS, JavaScript, fonts and icons). This cache enables the app to work offline. The service
+        worker cache is stored locally on your device and does not transmit any data to external servers.
+      </P>
+      <H2>Third-Party Resources</H2>
+      <P>
+        Some tools load JavaScript libraries from public CDNs (such as jsDelivr) on first use. These
+        providers may set their own cookies as part of serving those assets. iLike2PDF has no control
+        over third-party cookies and recommends reviewing each provider's privacy policy for details.
+      </P>
+      <H2>Managing Your Data</H2>
+      <P>
+        You can clear all iLike2PDF data at any time by clearing your browser's site data for this domain,
+        or by using the "Clear data" option in your browser settings. Uninstalling the PWA will also
+        remove all cached data.
+      </P>
+      <H2>Changes to This Policy</H2>
+      <P>
+        If iLike2PDF adds new data collection features in the future, this Cookie Policy will be updated
+        to reflect those changes. We will always prioritize your privacy and minimize any data stored.
+      </P>
+      <P className="text-sm text-ink-500">Last updated: July 2026.</P>
+    </Prose>
+  )
+}
+
 /* ---------------- CONTACT ---------------- */
 function Contact() {
   return (
@@ -958,6 +1068,8 @@ const RENDERERS: Record<PageKey, () => ReactNode> = {
   offline: Offline,
   pwa: Pwa,
   licenses: Licenses,
+  disclaimer: Disclaimer,
+  cookiePolicy: CookiePolicy,
 }
 
 export default function StaticPage({ page }: { page: string }) {

@@ -43,6 +43,8 @@ export default function App() {
                 <Route path="/offline-guide" element={<StaticPage page="offline" />} />
                 <Route path="/pwa-install" element={<StaticPage page="pwa" />} />
                 <Route path="/licenses" element={<StaticPage page="licenses" />} />
+                <Route path="/disclaimer" element={<StaticPage page="disclaimer" />} />
+                <Route path="/cookie-policy" element={<StaticPage page="cookiePolicy" />} />
                 <Route path="*" element={<NotFound />} />
               </Route>
             </Routes>

@@ -163,7 +163,7 @@ function Footer() {
     { title: 'PDF', links: [['Merge PDF', '/tool/merge-pdf'], ['Split PDF', '/tool/split-pdf'], ['Compress PDF', '/tool/compress-pdf'], ['Image to PDF', '/tool/image-to-pdf']] },
     { title: 'Image', links: [['Resize', '/tool/resize-image'], ['Compress', '/tool/compress-image'], ['Convert', '/tool/convert-image'], ['Crop', '/tool/crop-image']] },
     { title: 'Product', links: [['About', '/about'], ['FAQ', '/faq'], ['Changelog', '/changelog'], ['Shortcuts', '/shortcuts']] },
-    { title: 'Legal', links: [['Privacy', '/privacy'], ['Terms', '/terms'], ['Accessibility', '/accessibility'], ['Licenses', '/licenses']] },
+    { title: 'Legal', links: [['Privacy', '/privacy'], ['Terms', '/terms'], ['Disclaimer', '/disclaimer'], ['Cookie Policy', '/cookie-policy'], ['Accessibility', '/accessibility'], ['Licenses', '/licenses']] },
   ]
   return (
     <footer className="relative border-t border-ink-200/60 dark:border-white/[0.06] mt-16 overflow-hidden">
