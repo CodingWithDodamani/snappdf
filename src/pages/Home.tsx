@@ -11,6 +11,7 @@ import { CATEGORY_META, popularTools, toolsByCategory, getTool } from '@/lib/too
 import type { ToolDef } from '@/lib/types'
 import { getRecentTools } from '@/lib/storage'
 import { ToolCard } from '@/components/ToolCard'
+import { AdSense } from '@/components/AdSense'
 
 const HOSTNAME = 'https://ilike2pdf.pages.dev'
 
@@ -206,6 +207,8 @@ export default function Home() {
           {popular.map((t, i) => <ToolCard key={t.id} tool={t} index={i} />)}
         </div>
       </section>
+
+      <AdSense slot="0000000001" format="auto" />
 
       {/* ============ FEATURES ============ */}
       <section className="relative py-10 sm:py-16">

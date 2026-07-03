@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async'
 import { motion } from 'framer-motion'
 import { Calendar, Clock, ArrowRight, BookOpen } from 'lucide-react'
 import { BLOG_POSTS, BLOG_CATEGORIES, type BlogCategory } from '@/lib/blog'
+import { AdSense } from '@/components/AdSense'
 
 const HOSTNAME = 'https://ilike2pdf.pages.dev'
 
@@ -81,6 +82,8 @@ export default function BlogList() {
             )
           })}
         </div>
+
+        <AdSense slot="0000000004" format="auto" />
 
         {/* Article Grid */}
         <div className="grid gap-5 sm:grid-cols-2">

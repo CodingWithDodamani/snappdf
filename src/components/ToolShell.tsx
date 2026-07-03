@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ChevronRight, Shield, Keyboard, WifiOff } from 'lucide-react'
 import type { ToolDef } from '@/lib/types'
 import { CATEGORY_META } from '@/lib/tools'
+import { AdSense } from './AdSense'
 
 export function ToolShell({ tool, children }: { tool: ToolDef; children: React.ReactNode }) {
   const Icon = tool.icon
@@ -36,6 +37,8 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: React.R
       </div>
 
       <p className="text-xs text-ink-500 dark:text-ink-400 leading-relaxed mb-4">{tool.description}</p>
+
+      <AdSense slot="0000000002" format="auto" />
 
       <div className="lg:grid lg:grid-cols-[1fr_200px] lg:gap-6">
         <div className="min-w-0">

@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async'
 import { motion } from 'framer-motion'
 import { Calendar, Clock, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { getBlogPost, BLOG_POSTS } from '@/lib/blog'
+import { AdSense } from '@/components/AdSense'
 
 const HOSTNAME = 'https://ilike2pdf.pages.dev'
 
@@ -140,10 +141,8 @@ export default function BlogArticle() {
           ))}
         </article>
 
-        {/* Ad placeholder */}
-        <div className="my-10 p-6 rounded-2xl border border-ink-200 dark:border-ink-700 bg-ink-50 dark:bg-ink-900 text-center">
-          <p className="text-xs text-ink-400 uppercase tracking-wider font-semibold">Advertisement</p>
-        </div>
+        {/* Ad placement */}
+        <AdSense slot="0000000003" format="auto" />
 
         {/* Adjacent Posts */}
         <div className="flex items-center justify-between gap-4 mt-12 pt-8 border-t border-ink-200/60 dark:border-white/[0.06]">
