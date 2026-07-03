@@ -24,8 +24,8 @@ export default function UnlockPdf() {
       await loadPdfDocument(buf.slice(0))
       setEncrypted(false)
       toast.info('This PDF is not password-protected — you can re-save a clean copy.')
-    } catch (e: any) {
-      setEncrypted(e?.name === 'PasswordException')
+    } catch (e: unknown) {
+      setEncrypted(e instanceof Error && e.name === 'PasswordException')
     }
   }
 
@@ -50,8 +50,8 @@ export default function UnlockPdf() {
       downloadBlob(bytesToBlob(bytes, 'application/pdf'), `${baseName(file.name)}-unlocked.pdf`)
       trackUsage({ toolId: 'unlock-pdf', toolName: 'Unlock PDF', action: 'Removed protection', fileName: file.name, inputSize: file.size })
       toast.success('Unlocked PDF created.')
-    } catch (e: any) {
-      toast.error(e?.name === 'PasswordException' ? 'Incorrect password.' : 'Unlock failed.')
+    } catch (e: unknown) {
+      toast.error(e instanceof Error && e.name === 'PasswordException' ? 'Incorrect password.' : 'Unlock failed.')
     } finally { setBusy(false) }
   }
 

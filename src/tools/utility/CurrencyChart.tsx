@@ -58,8 +58,8 @@ export default function CurrencyChart() {
       setError('')
       const history = await fetchHistoricalRates(baseCurrency, targetCurrency, days)
       setData(history)
-    } catch (e: any) {
-      setError(e.message || 'Failed to load chart data')
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Failed to load chart data')
     } finally {
       setLoading(false)
     }

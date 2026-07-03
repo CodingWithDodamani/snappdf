@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import DOMPurify from 'dompurify'
 import { FileCode2, Printer } from 'lucide-react'
 import { Segmented } from '@/components/ui'
 import { useToast } from '@/components/Toaster'
@@ -42,7 +43,12 @@ export default function MarkdownToPdf() {
     if (!w) { toast.error('Allow pop-ups to export PDF.'); return }
     const previewEl = previewRef.current
     if (!previewEl) return
-    const html = previewEl.innerHTML
+    const html = DOMPurify.sanitize(previewEl.innerHTML, {
+      ALLOWED_TAGS: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'br', 'hr', 'ul', 'ol', 'li',
+        'strong', 'em', 'code', 'pre', 'blockquote', 'table', 'thead', 'tbody', 'tr', 'th', 'td',
+        'a', 'img', 'mark', 'del', 'ins', 'sup', 'sub', 'div', 'span'],
+      ALLOWED_ATTR: ['href', 'src', 'alt', 'class'],
+    })
     w.document.write(`<!doctype html><html><head><title>iLike2PDF Document</title>
       <style>
         body{font-family:Inter,system-ui,sans-serif;max-width:780px;margin:40px auto;padding:0 24px;line-height:1.65;color:#111}

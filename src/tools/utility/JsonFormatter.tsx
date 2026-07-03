@@ -124,8 +124,8 @@ export default function JsonFormatter() {
       const data = parseJson(input)
       setError('')
       return data
-    } catch (e: any) {
-      setError(e.message)
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Unknown error')
       return null
     }
   }, [input])

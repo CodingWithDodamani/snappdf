@@ -33,8 +33,8 @@ export default function JsonToCsv() {
         setError('')
         return JSON.stringify(result.data, null, 2)
       }
-    } catch (e: any) {
-      setError(e.message)
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Unknown error')
       return ''
     }
   }, [input, mode])

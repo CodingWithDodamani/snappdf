@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react'
+import { evaluate } from 'mathjs'
 import { Section } from '@/components/ui'
 import { cn } from '@/lib/utils'
 
@@ -19,24 +20,19 @@ function evalExpression(expr: string): number {
     .replace(/×/g, '*')
     .replace(/÷/g, '/')
     .replace(/−/g, '-')
-    .replace(/√(\d+)/g, 'Math.sqrt($1)')
+    .replace(/√(\d+)/g, 'sqrt($1)')
     .replace(/x²/g, '**2')
-    .replace(/(\d+)xʸ(\d+)/g, 'Math.pow($1,$2)')
-    .replace(/log\(([^)]+)\)/g, 'Math.log10($1)')
-    .replace(/ln\(([^)]+)\)/g, 'Math.log($1)')
-    .replace(/sin\(([^)]+)\)/g, 'Math.sin($1*Math.PI/180)')
-    .replace(/cos\(([^)]+)\)/g, 'Math.cos($1*Math.PI/180)')
-    .replace(/tan\(([^)]+)\)/g, 'Math.tan($1*Math.PI/180)')
-    .replace(/sin⁻¹\(([^)]+)\)/g, 'Math.asin($1)*180/Math.PI')
-    .replace(/cos⁻¹\(([^)]+)\)/g, 'Math.acos($1)*180/Math.PI')
-    .replace(/tan⁻¹\(([^)]+)\)/g, 'Math.atan($1)*180/Math.PI')
+    .replace(/(\d+)xʸ(\d+)/g, 'pow($1,$2)')
+    .replace(/log\(([^)]+)\)/g, 'log10($1)')
+    .replace(/ln\(([^)]+)\)/g, 'log($1)')
+    .replace(/sin⁻¹\(([^)]+)\)/g, 'asin($1)*180/pi')
+    .replace(/cos⁻¹\(([^)]+)\)/g, 'acos($1)*180/pi')
+    .replace(/tan⁻¹\(([^)]+)\)/g, 'atan($1)*180/pi')
+    .replace(/sin\(([^)]+)\)/g, 'sin($1*pi/180)')
+    .replace(/cos\(([^)]+)\)/g, 'cos($1*pi/180)')
+    .replace(/tan\(([^)]+)\)/g, 'tan($1*pi/180)')
 
-  if (!/^[\d\s+\-*/().,%eE]+$/.test(e) && !e.includes('Math.')) {
-    throw new Error('Invalid expression')
-  }
-
-  // eslint-disable-next-line no-new-func
-  const result = new Function(`"use strict"; return (${e})`)()
+  const result = evaluate(e)
   if (typeof result !== 'number' || !isFinite(result)) throw new Error('Invalid')
   return result
 }

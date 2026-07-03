@@ -47,8 +47,8 @@ export default function ImageOcr() {
       setText(data.text)
       setConfidence(data.confidence)
       await worker.terminate()
-    } catch (e: any) {
-      setText(`Error: ${e.message}`)
+    } catch (e: unknown) {
+      setText(`Error: ${e instanceof Error ? e.message : 'Unknown error'}`)
     }
     setProcessing(false)
   }, [lang])

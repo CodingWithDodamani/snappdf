@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, type ReactNode } from 'react'
 import { Copy, Check, AlertTriangle } from 'lucide-react'
 import { Section } from '@/components/ui'
 import { cn } from '@/lib/utils'
@@ -24,18 +24,36 @@ export default function RegexTester() {
         if (m) matches.push({ match: m[0], groups: m.slice(1), index: m.index })
       }
       return { error: null, matches, valid: true }
-    } catch (e: any) {
-      return { error: e.message, matches: [], valid: false }
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : 'Unknown error'
+      return { error: msg, matches: [], valid: false }
     }
   }, [pattern, flags, testString])
 
-  const highlighted = useMemo(() => {
-    if (!result.valid || result.matches.length === 0) return testString
+  const highlightedElements = useMemo((): ReactNode[] => {
+    if (!result.valid || result.matches.length === 0) {
+      return [<span key="plain">{testString}</span>]
+    }
     const regex = new RegExp(pattern, flags.includes('g') ? flags : flags + 'g')
-    return testString.replace(regex, (m) => {
-      const safe = m.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      return `<mark class="bg-brand-500/20 text-brand-700 dark:text-brand-300 rounded px-0.5">${safe}</mark>`
-    })
+    const parts: ReactNode[] = []
+    let lastIndex = 0
+    let m: RegExpExecArray | null
+    while ((m = regex.exec(testString)) !== null) {
+      if (m.index > lastIndex) {
+        parts.push(<span key={`t-${lastIndex}`}>{testString.slice(lastIndex, m.index)}</span>)
+      }
+      parts.push(
+        <mark key={`m-${m.index}`} className="bg-brand-500/20 text-brand-700 dark:text-brand-300 rounded px-0.5">
+          {m[0]}
+        </mark>
+      )
+      lastIndex = m.index + m[0].length
+      if (!flags.includes('g')) break
+    }
+    if (lastIndex < testString.length) {
+      parts.push(<span key={`t-${lastIndex}`}>{testString.slice(lastIndex)}</span>)
+    }
+    return parts
   }, [testString, pattern, flags, result])
 
   const copyFlags = () => {
@@ -96,8 +114,9 @@ export default function RegexTester() {
       {/* Highlighted result */}
       <div className="mb-4">
         <label className="label">Highlighted Matches</label>
-        <div className="card p-4 font-mono text-sm leading-relaxed"
-          dangerouslySetInnerHTML={{ __html: highlighted }} />
+        <div className="card p-4 font-mono text-sm leading-relaxed">
+          {highlightedElements}
+        </div>
       </div>
 
       {/* Matches */}

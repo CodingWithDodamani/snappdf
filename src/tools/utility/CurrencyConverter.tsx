@@ -98,8 +98,8 @@ async function fetchRatesWithFallback(): Promise<FxRates> {
   for (const source of API_SOURCES) {
     try {
       return await fetchFromSource(source)
-    } catch (e: any) {
-      errors.push(`${source.name}: ${e.message}`)
+    } catch (e: unknown) {
+      errors.push(`${source.name}: ${e instanceof Error ? e.message : 'Unknown error'}`)
     }
   }
   throw new Error(`All ${API_SOURCES.length} sources failed: ${errors[errors.length - 1]}`)
@@ -269,8 +269,8 @@ export default function CurrencyConverter() {
       setLastUpdated(data.timestamp)
       setSource(data.source)
       localStorage.setItem(CACHE_KEY, JSON.stringify(data))
-    } catch (e: any) {
-      setError(e.message || 'Failed to load exchange rates')
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Failed to load exchange rates')
     } finally {
       setLoading(false)
     }
