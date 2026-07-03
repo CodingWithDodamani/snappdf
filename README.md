@@ -14,18 +14,18 @@
 - **Styling**: Tailwind CSS 3 + custom design system (`brand` / `accent` / `ink` palettes, glassmorphism, gradient borders)
 - **Animation**: Framer Motion · **Icons**: Lucide + React Icons (Font Awesome 6)
 - **PWA**: vite-plugin-pwa (Workbox service worker, offline precache, install prompt, app shortcuts)
-- **PDF**: pdf-lib (edit/create) + pdf.js (render/extract)
+- **PDF**: pdf-lib (edit/create) + pdf.js (render/extract) — no heavy math libraries; custom recursive descent evaluator for Scientific Calculator.
 - **Image**: browser-image-compression, exifr, native Canvas APIs
 - **QR**: qrcode (generate) + jsQR (scan)
 - **Misc**: Fuse.js (command palette fuzzy search), react-markdown + remark-gfm, JSZip, Web Crypto API, Tesseract.js (OCR)
 
 ## Completed Features
-### 98 Tools across 5 categories
+### 99 Tools across 5 categories
 - **PDF (25)**: Merge, Split, Extract Pages, Delete Pages, Rotate, Organize, PDF→Image, Compress, PDF→Text, Extract Images, Watermark, Page Numbers, Edit Metadata, Page-Size Converter, Unlock, Protect, Compare, Sign, Markdown→PDF, Image→PDF, Crop, Bookmarks, Annotate, PDF→Word, Advanced Compression.
 - **Image (25)**: Resize, Compress, Convert format, Crop, Image→Base64, Remove Background, Watermark, Color Picker, Image Metadata, Passport Photo, Collage Maker, HEIC Converter, Color Palette, Photo to Sketch, Image Border, AI Background Remover, Image Upscaler, Meme Generator, Batch Compressor, EXIF Editor, Signature Maker, Social Media Resizer, Face Blur, Resize to 3.5×4.5cm, Increase Image Size.
 - **QR (9)**: Generator, Scanner, Batch generator, Customizer, Barcode Generator, WiFi QR, vCard QR, QR to PDF, Enhanced Scanner.
 - **Dev (21)**: Base64 Encode/Decode, Hash Generator (SHA-1/256/384/512), JSON Formatter, Timestamp Converter, Number Base Converter, Lorem Ipsum, Markdown Preview, **Color Converter** (HEX/RGB/HSL/HSV/CMYK with live sliders, 6 color schemes, EyeDropper API, Tailwind class match, color history), Regex Tester, UUID Generator, Scientific Calculator, Text Diff Checker, CSV Viewer, CSS Gradient Generator, Box Shadow Generator, SVG to PNG, Favicon Generator, JSON↔CSV Converter, Cron Generator, Color Blindness Simulator, Heatmap Generator.
-- **Utility (18)**: File-size inspector, Document-size inspector, Text Counter, Age Calculator, Text to Speech (3 engines: Browser Native, Kokoro AI, Edge Neural), Currency Converter (170+ currencies), Unit Converter (100+ units), Password Generator, Dice Roller, Random Generator, Tip Calculator, BMI Calculator, Loan/EMI Calculator, Roman Numeral Converter, Image to Text OCR (Tesseract.js, 11 languages), Stopwatch & Timer, Currency Chart, Text to Handwriting.
+- **Utility (19)**: File-size inspector, Document-size inspector, Text Counter, Age Calculator, Text to Speech (3 engines: Browser Native, Kokoro AI, Edge Neural), Currency Converter (170+ currencies), Unit Converter (100+ units), Password Generator, Dice Roller, Random Generator, Tip Calculator, BMI Calculator, Loan/EMI Calculator, Roman Numeral Converter, Image to Text OCR (Tesseract.js, 11 languages), Stopwatch & Timer, Currency Chart, Text to Handwriting.
 
 ### Platform
 - **Premium landing page** — animated hero, category grid, popular tools, features, comparison table, testimonials, open-source/PWA sections, FAQ teaser, footer.
@@ -65,9 +65,9 @@ All processing routes accept input via drag-and-drop or file picker. No query pa
 npm install            # install dependencies
 npm run dev            # start Vite dev server on :5173
 npm run build          # type-check + production build to dist/
-npm run test           # run Vitest unit tests (56 tests)
+npm run test           # run Vitest unit tests (78 tests)
 npm run test:e2e       # run Playwright E2E tests (100 tests)
-npm run lint           # ESLint check
+npm run lint           # ESLint check (0 errors)
 npm run lint:fix       # ESLint auto-fix
 npm run format         # Prettier format
 ```
@@ -76,7 +76,7 @@ npm run format         # Prettier format
 - **Platform**: Cloudflare Pages (static SPA + PWA)
 - **Build output**: `./dist`
 - **Deploy**: `npm run build && npx wrangler pages deploy dist --project-name <project>`
-- **Status**: ✅ Builds clean (TypeScript strict, 0 errors), service worker generated, all 99 tools code-split and lazy-loaded.
+- **Status**: ✅ Builds clean (TypeScript strict, 0 errors), service worker generated, all 99 tools code-split and lazy-loaded. Zero heavy math libraries — all evaluators are native.
 
 ## Not Yet Implemented / Known Limitations
 - **Compress PDF** re-rasterizes pages (flattens selectable text into images) — no text-preserving optimization yet.
@@ -102,13 +102,15 @@ This reads the approved flat logo file (`/public/snappdf_logo_flat_1782547779742
 1. ~~Add a Tesseract.js-based OCR tool for image-only PDFs~~ — Done (Image to Text OCR).
 2. ~~Replace chroma-key Remove Background with a WASM ML model~~ — Done (Background Remover AI uses @imgly/background-removal).
 3. ~~Add E2E smoke tests (Playwright) per tool category~~ — Done (100 tests passing).
-4. ~~Add Vitest unit tests for utility functions and tool logic~~ — Done (56 tests passing).
+4. ~~Add Vitest unit tests for utility functions and tool logic~~ — Done (78 tests passing).
 5. ~~Implement privacy-respecting localStorage analytics via `trackUsage()`~~ — Done.
-6. ~~Add ESLint + Prettier for code quality~~ — Done (44 warnings, 0 errors).
+6. ~~Add ESLint + Prettier for code quality~~ — Done (0 errors, 19 warnings).
 7. ~~Add Dev Tools category (21 tools)~~ — Done (JSON, Base64, Hash, Regex, Color Converter, etc.).
 8. ~~Enhance Color Converter with HSV, schemes, EyeDropper, Tailwind~~ — Done.
-9. Add i18n support for multi-language UI.
-10. Add batch processing for more image tools.
+9. ~~Remove mathjs dependency (668KB) — replace with native evaluator~~ — Done.
+10. ~~Fix all `any` types, add browser API type declarations~~ — Done.
+11. Add i18n support for multi-language UI.
+12. Add batch processing for more image tools.
 
 ## GitHub Repository
 - **Remote**: [CodingWithDodamani/ilike2PDF](https://github.com/CodingWithDodamani/ilike2PDF)
