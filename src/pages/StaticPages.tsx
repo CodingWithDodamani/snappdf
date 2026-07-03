@@ -98,6 +98,8 @@ function About() {
             <img
               src="https://codingwithdodamani.github.io/TableSync/hallu-dodamani.png"
               alt="Hallu Dodamani"
+              width="144"
+              height="144"
               className="relative w-36 h-36 rounded-full border-4 border-white/30 shadow-2xl object-cover"
               onError={(e) => { const t = e.target as HTMLImageElement; t.onerror = null; t.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144"><rect width="144" height="144" rx="72" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><text x="72" y="88" text-anchor="middle" font-size="56" font-weight="bold" fill="white" font-family="sans-serif">HD</text></svg>') }}
             />

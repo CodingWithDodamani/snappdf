@@ -372,7 +372,7 @@ function HeroArt() {
           <span className="h-2.5 w-2.5 rounded-full bg-gold-400" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
         </div>
-        <img src="/ilike2pdf-logo.png" className="h-12 w-12 rounded-xl object-contain shadow-md mb-4" alt="iLike2PDF Logo" />
+        <img src="/ilike2pdf-logo.png" width="48" height="48" className="h-12 w-12 rounded-xl object-contain shadow-md mb-4" alt="iLike2PDF Logo" />
         <div className="h-2.5 w-3/4 rounded-full bg-brand-500/70 mb-2.5" />
         <div className="h-2 w-full rounded-full bg-ink-300/60 dark:bg-ink-600/60 mb-2" />
         <div className="h-2 w-5/6 rounded-full bg-ink-300/50 dark:bg-ink-600/50 mb-2" />
