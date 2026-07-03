@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Command, Sun, Moon, Monitor, Menu, X, Home, FileText, Image as ImageIcon,
-  QrCode, Wrench, Terminal, Shield, WifiOff, User,
+  QrCode, Wrench, Terminal, Shield, WifiOff, User, BookOpen,
 } from 'lucide-react'
 import { CommandPalette } from './CommandPalette'
 import { getTheme, setTheme, type ThemeMode } from '@/lib/storage'
@@ -17,6 +17,7 @@ const NAV = [
   { to: '/category/qr', label: 'QR', icon: QrCode },
   { to: '/category/dev', label: 'Dev', icon: Terminal },
   { to: '/category/utility', label: 'Tools', icon: Wrench },
+  { to: '/blog', label: 'Blog', icon: BookOpen },
   { to: '/about', label: 'About', icon: User },
 ]
 
@@ -162,7 +163,7 @@ function Footer() {
   const cols = [
     { title: 'PDF', links: [['Merge PDF', '/tool/merge-pdf'], ['Split PDF', '/tool/split-pdf'], ['Compress PDF', '/tool/compress-pdf'], ['Image to PDF', '/tool/image-to-pdf']] },
     { title: 'Image', links: [['Resize', '/tool/resize-image'], ['Compress', '/tool/compress-image'], ['Convert', '/tool/convert-image'], ['Crop', '/tool/crop-image']] },
-    { title: 'Product', links: [['About', '/about'], ['FAQ', '/faq'], ['Changelog', '/changelog'], ['Shortcuts', '/shortcuts']] },
+    { title: 'Product', links: [['About', '/about'], ['Blog', '/blog'], ['FAQ', '/faq'], ['Changelog', '/changelog'], ['Shortcuts', '/shortcuts']] },
     { title: 'Legal', links: [['Privacy', '/privacy'], ['Terms', '/terms'], ['Disclaimer', '/disclaimer'], ['Cookie Policy', '/cookie-policy'], ['Accessibility', '/accessibility'], ['Licenses', '/licenses']] },
   ]
   return (
