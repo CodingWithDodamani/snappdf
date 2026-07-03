@@ -39,7 +39,7 @@ export default function ImageOcr() {
     try {
       const { createWorker } = await import('tesseract.js')
       const worker = await createWorker(lang, 1, {
-        logger: (m: any) => {
+        logger: (m: { status: string; progress: number }) => {
           if (m.status === 'recognizing text') setProgress(Math.round((m.progress || 0) * 100))
         },
       })

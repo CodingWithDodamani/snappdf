@@ -283,7 +283,7 @@ export default function ColorConverter() {
       return
     }
     try {
-      const eyeDropper = new (window as any).EyeDropper()
+      const eyeDropper = new EyeDropper()
       const result = await eyeDropper.open()
       setHex(result.sRGBHex)
       addToHistory(result.sRGBHex)

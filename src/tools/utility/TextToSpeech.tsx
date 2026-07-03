@@ -5,6 +5,7 @@ import { Field, Stat, Segmented } from '@/components/ui'
 import { useToast } from '@/components/Toaster'
 import { trackUsage } from '@/lib/storage'
 import { getEdgeVoices, edgeTTSSynthesize, getLocales, type EdgeVoice } from '@/lib/edge-tts'
+import type { KokoroTTS } from 'kokoro-js'
 
 type Engine = 'browser' | 'kokoro' | 'edge'
 
@@ -74,7 +75,7 @@ export default function TextToSpeech() {
   const totalDurationRef = useRef(0)
 
   // Kokoro engine state
-  const kokoroRef = useRef<any>(null)
+  const kokoroRef = useRef<KokoroTTS | null>(null)
   const [kokoroReady, setKokoroReady] = useState(false)
   const [kokoroLoading, setKokoroLoading] = useState(false)
   const [selectedKokoroVoice, setSelectedKokoroVoice] = useState('af_heart')
@@ -209,9 +210,9 @@ export default function TextToSpeech() {
     setKokoroLoading(true)
     try {
       const { KokoroTTS } = await import('kokoro-js')
-      const device = 'gpu' in navigator ? 'webgpu' : 'wasm'
+      const device = ('gpu' in navigator ? 'webgpu' : 'wasm') as 'wasm' | 'webgpu'
       toast.info(`Loading Kokoro model (${device.toUpperCase()})...`)
-      const tts = await KokoroTTS.from_pretrained(KOKORO_MODEL_ID, { dtype: 'q8', device } as any)
+      const tts = await KokoroTTS.from_pretrained(KOKORO_MODEL_ID, { dtype: 'q8', device })
       kokoroRef.current = tts
       setKokoroReady(true)
       toast.success('Kokoro model ready!')
@@ -231,9 +232,10 @@ export default function TextToSpeech() {
     stopKokoro(); setProgress(0)
     try {
       setSpeaking(true); startTimeRef.current = Date.now()
-      const audio = await kokoroRef.current.generate(text, { voice: selectedKokoroVoice })
-      const audioData = audio.audioData ?? audio._audioData
-      const sampleRate = audio.sampleRate ?? 24000
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- voice is a dynamic union from kokoro-js
+      const audio = await kokoroRef.current.generate(text, { voice: selectedKokoroVoice as any })
+      const audioData = audio.audio
+      const sampleRate = audio.sampling_rate
       if (!audioData) { toast.error('Generation failed.'); setSpeaking(false); return }
 
       const ctx = new AudioContext({ sampleRate }); audioCtxRef.current = ctx
@@ -358,8 +360,9 @@ export default function TextToSpeech() {
       } catch { toast.error('Recording not supported.') }
     } else if (engine === 'kokoro' && kokoroRef.current) {
       try {
-        const audio = await kokoroRef.current.generate(text, { voice: selectedKokoroVoice })
-        const audioData = audio.audioData ?? audio._audioData; const sampleRate = audio.sampleRate ?? 24000
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- voice is a dynamic union from kokoro-js
+      const audio = await kokoroRef.current.generate(text, { voice: selectedKokoroVoice as any })
+        const audioData = audio.audio; const sampleRate = audio.sampling_rate
         if (!audioData) return
         const wav = encodeWav(audioData, sampleRate)
         const blob = new Blob([wav], { type: 'audio/wav' })

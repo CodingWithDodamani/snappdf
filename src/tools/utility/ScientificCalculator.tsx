@@ -1,5 +1,4 @@
 import { useState, useCallback } from 'react'
-import { evaluate } from 'mathjs'
 import { Section } from '@/components/ui'
 import { cn } from '@/lib/utils'
 
@@ -20,21 +19,120 @@ function evalExpression(expr: string): number {
     .replace(/×/g, '*')
     .replace(/÷/g, '/')
     .replace(/−/g, '-')
-    .replace(/√(\d+)/g, 'sqrt($1)')
+    .replace(/√/g, 'sqrt')
     .replace(/x²/g, '**2')
-    .replace(/(\d+)xʸ(\d+)/g, 'pow($1,$2)')
-    .replace(/log\(([^)]+)\)/g, 'log10($1)')
-    .replace(/ln\(([^)]+)\)/g, 'log($1)')
-    .replace(/sin⁻¹\(([^)]+)\)/g, 'asin($1)*180/pi')
-    .replace(/cos⁻¹\(([^)]+)\)/g, 'acos($1)*180/pi')
-    .replace(/tan⁻¹\(([^)]+)\)/g, 'atan($1)*180/pi')
-    .replace(/sin\(([^)]+)\)/g, 'sin($1*pi/180)')
-    .replace(/cos\(([^)]+)\)/g, 'cos($1*pi/180)')
-    .replace(/tan\(([^)]+)\)/g, 'tan($1*pi/180)')
+    .replace(/xʸ/g, '**')
 
-  const result = evaluate(e)
+  const tokens = tokenize(e)
+  const result = parseExpr(tokens, { pos: 0 })
   if (typeof result !== 'number' || !isFinite(result)) throw new Error('Invalid')
   return result
+}
+
+const FN_MAP: Record<string, (x: number) => number> = {
+  sin: (x) => Math.sin(x * Math.PI / 180),
+  cos: (x) => Math.cos(x * Math.PI / 180),
+  tan: (x) => Math.tan(x * Math.PI / 180),
+  asin: (x) => Math.asin(x) * 180 / Math.PI,
+  acos: (x) => Math.acos(x) * 180 / Math.PI,
+  atan: (x) => Math.atan(x) * 180 / Math.PI,
+  log10: (x) => Math.log10(x),
+  log: (x) => Math.log(x),
+  sqrt: (x) => Math.sqrt(x),
+  abs: (x) => Math.abs(x),
+}
+
+const CONST_MAP: Record<string, number> = { pi: Math.PI, Pi: Math.PI, PI: Math.PI, e: Math.E }
+
+type State = { pos: number }
+
+function tokenize(expr: string): string[] {
+  const tokens: string[] = []
+  let i = 0
+  while (i < expr.length) {
+    if (expr[i] === ' ') { i++; continue }
+    if (expr[i] === '*' && expr[i + 1] === '*') { tokens.push('**'); i += 2; continue }
+    if ('+-*/()'.includes(expr[i]) || expr[i] === '%') { tokens.push(expr[i]); i++; continue }
+    if (/\d/.test(expr[i]) || (expr[i] === '.' && /\d/.test(expr[i + 1] || ''))) {
+      let num = ''
+      while (i < expr.length && (/\d/.test(expr[i]) || expr[i] === '.')) num += expr[i++]
+      tokens.push(num); continue
+    }
+    if (/[a-zA-Z]/.test(expr[i])) {
+      let name = ''
+      while (i < expr.length && /[a-zA-Z0-9]/.test(expr[i])) name += expr[i++]
+      tokens.push(name); continue
+    }
+    i++
+  }
+  return tokens
+}
+
+function peek(t: string[], s: State): string | undefined { return t[s.pos] }
+function consume(t: string[], s: State): string { return t[s.pos++] }
+
+function parseExpr(t: string[], s: State): number {
+  let left = parseTerm(t, s)
+  while (peek(t, s) === '+' || peek(t, s) === '-') {
+    const op = consume(t, s)
+    const right = parseTerm(t, s)
+    left = op === '+' ? left + right : left - right
+  }
+  return left
+}
+
+function parseTerm(t: string[], s: State): number {
+  let left = parsePower(t, s)
+  while (peek(t, s) === '*' || peek(t, s) === '/' || peek(t, s) === '%') {
+    const op = consume(t, s)
+    const right = parsePower(t, s)
+    left = op === '*' ? left * right : op === '/' ? left / right : left % right
+  }
+  return left
+}
+
+function parsePower(t: string[], s: State): number {
+  let base = parseUnary(t, s)
+  if (peek(t, s) === '**') {
+    consume(t, s)
+    base = Math.pow(base, parseUnary(t, s))
+  }
+  return base
+}
+
+function parseUnary(t: string[], s: State): number {
+  if (peek(t, s) === '-') { consume(t, s); return -parseAtom(t, s) }
+  if (peek(t, s) === '+') { consume(t, s); return parseAtom(t, s) }
+  return parseAtom(t, s)
+}
+
+function parseAtom(t: string[], s: State): number {
+  const tok = peek(t, s)
+
+  if (tok === '(') {
+    consume(t, s)
+    const val = parseExpr(t, s)
+    consume(t, s)
+    return val
+  }
+
+  if (tok !== undefined && tok in FN_MAP) {
+    consume(t, s)
+    if (peek(t, s) === '(') {
+      consume(t, s)
+      const arg = parseExpr(t, s)
+      consume(t, s)
+      return FN_MAP[tok](arg)
+    }
+    return FN_MAP[tok](parseAtom(t, s))
+  }
+
+  if (tok !== undefined && tok in CONST_MAP) {
+    consume(t, s)
+    return CONST_MAP[tok]
+  }
+
+  return parseFloat(consume(t, s))
 }
 
 export default function ScientificCalculator() {
@@ -67,7 +165,7 @@ export default function ScientificCalculator() {
       }
       return
     }
-    if (['+', '−', '×', '÷', 'xʸ', '%'].includes(btn)) {
+    if (['+', '−', '×', '÷', 'xʸ'].includes(btn)) {
       setExpr(prev => prev + display + btn)
       setDisplay('0')
       return

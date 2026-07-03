@@ -44,7 +44,7 @@ export default function QrReader() {
         ctx.drawImage(img, 0, 0)
         if ('BarcodeDetector' in window) {
           try {
-            const detector = new (window as any).BarcodeDetector({ formats: ['qr_code'] })
+            const detector = new BarcodeDetector({ formats: ['qr_code'] })
             const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height)
             const barcodes = await detector.detect(imageData)
             if (barcodes.length > 0) {
@@ -91,7 +91,7 @@ export default function QrReader() {
             ctx.drawImage(video, 0, 0)
             if ('BarcodeDetector' in window) {
               try {
-                const detector = new (window as any).BarcodeDetector({ formats: ['qr_code'] })
+                const detector = new BarcodeDetector({ formats: ['qr_code'] })
                 const barcodes = await detector.detect(canvas)
                 if (barcodes.length > 0) {
                   const text = barcodes[0].rawValue

@@ -17,7 +17,7 @@ interface FxRates {
 interface ApiSource {
   name: string
   url: string | (() => string)
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- each provider returns different JSON shape
   parse: (data: any) => { rates: Record<string, number>; base: string }
   cors?: boolean
 }

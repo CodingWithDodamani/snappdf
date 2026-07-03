@@ -58,7 +58,7 @@ export default function BoxShadowGenerator() {
     setShadows(prev => prev.filter((_, i) => i !== idx))
   }
 
-  const update = (idx: number, field: keyof Shadow, value: any) => {
+  const update = (idx: number, field: keyof Shadow, value: string | number | boolean) => {
     setShadows(prev => prev.map((s, i) => i === idx ? { ...s, [field]: value } : s))
   }
 
