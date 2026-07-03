@@ -8,6 +8,7 @@ import {
   Gauge, MousePointerClick,
 } from 'lucide-react'
 import { CATEGORY_META, popularTools, toolsByCategory, getTool } from '@/lib/tools'
+import type { ToolDef } from '@/lib/types'
 import { getRecentTools } from '@/lib/storage'
 import { ToolCard } from '@/components/ToolCard'
 
@@ -15,12 +16,12 @@ const HOSTNAME = 'https://ilike2pdf.pages.dev'
 
 export default function Home() {
   const popular = useMemo(() => popularTools(), [])
-  const [recentTools, setRecentTools] = useState<any[]>([])
+  const [recentTools, setRecentTools] = useState<ToolDef[]>([])
 
   useEffect(() => {
     const ids = getRecentTools()
     if (ids.length > 0) {
-      const tools = ids.map(id => getTool(id)).filter(Boolean)
+      const tools = ids.map(id => getTool(id)).filter((t): t is ToolDef => !!t)
       setRecentTools(tools)
     }
   }, [])

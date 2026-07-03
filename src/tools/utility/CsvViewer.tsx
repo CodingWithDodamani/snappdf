@@ -4,7 +4,7 @@ import { Section } from '@/components/ui'
 import Papa from 'papaparse'
 
 export default function CsvViewer() {
-  const [data, setData] = useState<any[]>([])
+  const [data, setData] = useState<Record<string, string>[]>([])
   const [headers, setHeaders] = useState<string[]>([])
   const [sortCol, setSortCol] = useState<number | null>(null)
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc')
@@ -20,7 +20,7 @@ export default function CsvViewer() {
       header: true,
       skipEmptyLines: true,
       complete: (results) => {
-        setData(results.data as any[])
+        setData(results.data as Record<string, string>[])
         setHeaders(results.meta.fields || [])
         setPage(0)
         setSortCol(null)

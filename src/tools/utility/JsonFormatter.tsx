@@ -8,17 +8,17 @@ type ViewMode = 'formatted' | 'minified' | 'tree'
 
 interface TreeNode {
   key: string | number
-  value: any
+  value: unknown
   type: 'string' | 'number' | 'boolean' | 'null' | 'object' | 'array'
   children?: TreeNode[]
   path: string
 }
 
-function parseJson(input: string): any {
+function parseJson(input: string): unknown {
   return JSON.parse(input)
 }
 
-function buildTree(data: any, key: string | number = 'root', path = '$'): TreeNode {
+function buildTree(data: unknown, key: string | number = 'root', path = '$'): TreeNode {
   if (data === null) return { key, value: null, type: 'null', path }
   if (Array.isArray(data)) {
     return {
@@ -35,10 +35,10 @@ function buildTree(data: any, key: string | number = 'root', path = '$'): TreeNo
       value: data,
       type: 'object',
       path,
-      children: Object.entries(data).map(([k, v]) => buildTree(v, k, `${path}.${k}`)),
+      children: Object.entries(data as Record<string, unknown>).map(([k, v]) => buildTree(v, k, `${path}.${k}`)),
     }
   }
-  return { key, value: data, type: typeof data as any, path }
+  return { key, value: data, type: typeof data as TreeNode['type'], path }
 }
 
 function getTypeColor(type: string): string {
@@ -146,7 +146,7 @@ export default function JsonFormatter() {
     try {
       const data = JSON.parse(input)
       const keys = new Set<string>()
-      const count = (obj: any): { objects: number; arrays: number; primitives: number } => {
+      const count = (obj: unknown): { objects: number; arrays: number; primitives: number } => {
         if (obj === null) return { objects: 0, arrays: 0, primitives: 1 }
         if (Array.isArray(obj)) {
           let o = 0, a = 1, p = 0

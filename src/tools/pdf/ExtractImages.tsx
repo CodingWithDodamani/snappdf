@@ -31,17 +31,17 @@ export default function ExtractImages() {
           if (ops.fnArray[j] === pdfjsLib.OPS.paintImageXObject) {
             const name = ops.argsArray[j][0]
             try {
-              const img: any = await Promise.race([
+              const img = await Promise.race<{ width: number; height: number; data?: Uint8ClampedArray }>([
                 new Promise((res) => { page.objs.get(name, res) }),
                 new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000)),
               ])
-              if (!img || !img.width || seen.has(name)) continue
+              if (!img || !img.width || !img.data || seen.has(name)) continue
               seen.add(name)
               const canvas = document.createElement('canvas')
               canvas.width = img.width; canvas.height = img.height
               const ctx = canvas.getContext('2d')!
               const data = ctx.createImageData(img.width, img.height)
-              putImage(img, data)
+              putImage({ data: img.data, width: img.width, height: img.height }, data)
               ctx.putImageData(data, 0, 0)
               found.push(canvas.toDataURL('image/png'))
             } catch { /* skip */ }
@@ -92,7 +92,7 @@ export default function ExtractImages() {
   )
 }
 
-function putImage(img: any, data: ImageData) {
+function putImage(img: { data: Uint8ClampedArray; width: number; height: number }, data: ImageData) {
   const src = img.data as Uint8ClampedArray
   const out = data.data
   const px = img.width * img.height

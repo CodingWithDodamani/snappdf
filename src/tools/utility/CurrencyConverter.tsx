@@ -17,6 +17,7 @@ interface FxRates {
 interface ApiSource {
   name: string
   url: string | (() => string)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   parse: (data: any) => { rates: Record<string, number>; base: string }
   cors?: boolean
 }
@@ -50,7 +51,7 @@ const API_SOURCES: ApiSource[] = [
       const rates: Record<string, number> = {}
       for (const [key, val] of Object.entries(data)) {
         if (key !== 'USD' && typeof val === 'object' && val !== null) {
-          rates[key] = parseFloat((val as any).bid || '0')
+          rates[key] = parseFloat((val as Record<string, string>).bid || '0')
         }
       }
       return { rates, base: 'USD' }
@@ -241,8 +242,7 @@ export default function CurrencyConverter() {
   const [historyRates, setHistoryRates] = useState<Record<string, number> | null>(null)
   const [loadingHistory, setLoadingHistory] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const timerRef = useRef<any>(null)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const fetchRates = useCallback(async (showLoading = true) => {
     try {

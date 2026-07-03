@@ -76,7 +76,7 @@ npm run format         # Prettier format
 - **Platform**: Cloudflare Pages (static SPA + PWA)
 - **Build output**: `./dist`
 - **Deploy**: `npm run build && npx wrangler pages deploy dist --project-name <project>`
-- **Status**: ✅ Builds clean (TypeScript strict, 0 errors), service worker generated, all 98 tools code-split and lazy-loaded.
+- **Status**: ✅ Builds clean (TypeScript strict, 0 errors), service worker generated, all 99 tools code-split and lazy-loaded.
 
 ## Not Yet Implemented / Known Limitations
 - **Compress PDF** re-rasterizes pages (flattens selectable text into images) — no text-preserving optimization yet.
