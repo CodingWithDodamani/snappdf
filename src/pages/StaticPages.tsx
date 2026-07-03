@@ -437,7 +437,7 @@ function About() {
                 whileHover={{ scale: 1.08, y: -2 }}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ink-100 dark:bg-ink-800 text-xs font-medium hover:bg-brand-500/10 hover:text-brand-500 transition-colors cursor-default border border-transparent hover:border-brand-500/20"
               >
-                {skill.logo && <img src={skill.logo} alt="" className="w-3.5 h-3.5 object-contain" loading="lazy"
+                {skill.logo && <img src={skill.logo} alt={skill.name} className="w-3.5 h-3.5 object-contain" loading="lazy"
                   onError={(e) => { const t = e.target as HTMLImageElement; t.onerror = null; t.outerHTML = '<span class="w-3.5 h-3.5 inline-flex items-center justify-center text-[9px] font-bold bg-ink-200 dark:bg-ink-700 rounded">' + skill.name[0] + '</span>' }} />}
                 {skill.name}
               </motion.span>
@@ -607,7 +607,7 @@ function Privacy() {
           <Shield className="h-5 w-5" /> The short version
         </p>
         <p className="text-sm text-ink-600 dark:text-ink-300 mt-1">
-          We don’t collect your files, we don’t use analytics or cookies, and nothing you process
+          We don't collect your files, we don't use analytics or cookies, and nothing you process
           is ever sent to a server. Everything happens in your browser.
         </p>
       </div>
@@ -616,11 +616,11 @@ function Privacy() {
       <H2>Your files</H2>
       <P>
         Files you open are read directly by your browser and processed in memory using JavaScript and
-        WebAssembly. They are never transmitted over the network. When you close the tab, they’re gone.
+        WebAssembly. They are never transmitted over the network. When you close the tab, they're gone.
       </P>
       <H2>Local storage</H2>
       <P>
-        The only thing iLike2PDF stores in your browser’s <code className="font-mono text-brand-500">localStorage</code>
+        The only thing iLike2PDF stores in your browser's <code className="font-mono text-brand-500">localStorage</code>
         is your theme preference (light / dark / system). We keep no history of your files and gather no usage
         statistics. Nothing leaves your device.
       </P>
@@ -629,7 +629,53 @@ function Privacy() {
         Fonts and a few JavaScript libraries are loaded from public CDNs. These providers may see your IP
         address as part of serving those static assets, but receive none of your file content.
       </P>
-      <P className="text-sm text-ink-500">Last updated: June 2026.</P>
+      <H2>Advertising</H2>
+      <P>
+        iLike2PDF may display advertisements served by Google AdSense. Google uses cookies to serve ads based on
+        your prior visits to our website or other websites. Google's use of advertising cookies enables it and
+        its partners to serve ads based on your visit to our site and/or other sites on the internet. You may
+        opt out of personalized advertising by visiting{' '}
+        <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.
+        Advertisements are clearly labeled and do not collect any of your file data.
+      </P>
+      <H2>GDPR rights (EU/EEA users)</H2>
+      <P>
+        Under the General Data Protection Regulation (GDPR), if you are in the European Economic Area, you have
+        the following rights:
+      </P>
+      <UL items={[
+        'Right of access — You can ask what personal data we hold about you (answer: none).',
+        'Right to erasure — You can request deletion of your data (answer: we hold none to delete).',
+        'Right to data portability — You can request your data in a portable format (answer: no data exists).',
+        'Right to object — You can object to processing (answer: we do not process any personal data).',
+        'Right to lodge a complaint — You may lodge a complaint with your local data protection authority.',
+      ]} />
+      <H2>CCPA rights (California residents)</H2>
+      <P>
+        Under the California Consumer Privacy Act (CCPA), California residents have the right to:
+      </P>
+      <UL items={[
+        'Know what personal information is being collected (answer: none).',
+        'Request deletion of personal information (answer: we hold none to delete).',
+        'Opt out of the sale of personal information (answer: we do not sell any data).',
+        'Not be discriminated against for exercising your privacy rights.',
+      ]} />
+      <H2>Children's privacy</H2>
+      <P>
+        iLike2PDF does not knowingly collect any personal information from anyone, including children under the
+        age of 13. The service is designed to be used by anyone without requiring any data submission.
+      </P>
+      <H2>Changes to this policy</H2>
+      <P>
+        We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated
+        revision date. Continued use of iLike2PDF after changes constitutes acceptance of the revised policy.
+      </P>
+      <H2>Contact</H2>
+      <P>
+        If you have questions about this Privacy Policy, contact us via our{' '}
+        <a href="https://github.com/CodingWithDodamani" target="_blank" rel="noopener noreferrer">GitHub repository</a>.
+      </P>
+      <P className="text-sm text-ink-500">Last updated: July 2026.</P>
     </Prose>
   )
 }
@@ -639,26 +685,66 @@ function Terms() {
   return (
     <Prose>
       <H2>Acceptance</H2>
-      <P>By using iLike2PDF you agree to these terms. If you don’t agree, please don’t use the service.</P>
+      <P>By using iLike2PDF you agree to these terms. If you don't agree, please don't use the service.</P>
       <H2>The service</H2>
       <P>
-        iLike2PDF is provided free of charge, “as is”, without warranty of any kind. Because all processing
+        iLike2PDF is provided free of charge, "as is", without warranty of any kind. Because all processing
         happens locally in your browser, results may vary depending on your device, browser and the files
         you provide. Always keep backups of important documents.
+      </P>
+      <H2>Intellectual property</H2>
+      <P>
+        The iLike2PDF codebase, design, branding, and content are owned by the iLike2PDF contributors and are
+        protected by applicable intellectual property laws. The project is released under an open-source license.
+        You may use, modify, and distribute the source code in accordance with the license terms.
+      </P>
+      <H2>User content</H2>
+      <P>
+        You retain all rights to the files you process with iLike2PDF. We claim no ownership, access, or control
+        over your content. Because processing is entirely client-side, your files never leave your device.
       </P>
       <H2>Acceptable use</H2>
       <UL items={[
         'Use iLike2PDF only for content you own or are authorized to process.',
         'Do not use it to infringe copyright or violate any law.',
         'Do not attempt to misrepresent iLike2PDF as your own commercial service without complying with its open-source license.',
+        'Do not attempt to reverse-engineer, decompile, or extract proprietary logic from the client-side code in a way that violates the license.',
       ]} />
+      <H2>Availability</H2>
+      <P>
+        We strive to keep iLike2PDF available at all times, but we do not guarantee uninterrupted or error-free
+        operation. The service may be temporarily unavailable due to maintenance, updates, or circumstances beyond
+        our control. We reserve the right to modify or discontinue any feature at any time.
+      </P>
       <H2>Limitation of liability</H2>
       <P>
         To the maximum extent permitted by law, iLike2PDF and its contributors are not liable for any loss
         of data, profits or other damages arising from use of the tools. You are responsible for verifying
-        output before relying on it.
+        output before relying on it. In no event shall our total liability exceed the amount you paid us
+        (which is zero, since the service is free).
       </P>
-      <P className="text-sm text-ink-500">Last updated: June 2026.</P>
+      <H2>Indemnification</H2>
+      <P>
+        You agree to indemnify and hold harmless the iLike2PDF contributors from any claims, losses, or damages
+        arising from your use of the service or violation of these terms.
+      </P>
+      <H2>Modifications</H2>
+      <P>
+        We reserve the right to modify these terms at any time. Changes will be effective upon posting to this
+        page with an updated revision date. Your continued use of iLike2PDF after any changes constitutes
+        acceptance of the modified terms. We encourage you to review this page periodically.
+      </P>
+      <H2>Governing law</H2>
+      <P>
+        These terms are governed by and construed in accordance with applicable laws. Any disputes arising from
+        these terms or use of the service shall be resolved in the courts of competent jurisdiction.
+      </P>
+      <H2>Severability</H2>
+      <P>
+        If any provision of these terms is found to be unenforceable or invalid, that provision will be limited
+        or eliminated to the minimum extent necessary, and the remaining provisions will remain in full force.
+      </P>
+      <P className="text-sm text-ink-500">Last updated: July 2026.</P>
     </Prose>
   )
 }
@@ -1093,9 +1179,11 @@ export default function StaticPage({ page }: { page: string }) {
         <meta property="og:description" content={meta.description} />
         <meta property="og:url" content={url} />
         <meta property="og:site_name" content="iLike2PDF" />
+        <meta property="og:image" content={`${HOSTNAME}/og-image.png`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={meta.description} />
+        <meta name="twitter:image" content={`${HOSTNAME}/og-image.png`} />
       </Helmet>
       {page === 'faq' && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({

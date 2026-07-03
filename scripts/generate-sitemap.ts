@@ -30,6 +30,7 @@ const TOOL_SLUGS = [
   'csv-viewer', 'css-gradient-generator', 'box-shadow-generator', 'svg-to-png', 'json-csv',
   'stopwatch', 'cron-generator', 'currency-chart', 'color-blindness', 'text-to-handwriting',
   'heatmap-generator',
+  'signature-maker', 'increase-image-size', 'social-media-resizer', 'face-blur', 'resize-to-specific',
 ]
 
 const POPULAR_SLUGS = new Set([
@@ -77,12 +78,14 @@ async function generateSitemap() {
     { url: '/category/image', priority: 0.9 },
     { url: '/category/qr', priority: 0.9 },
     { url: '/category/utility', priority: 0.9 },
+    { url: '/category/dev', priority: 0.9 },
     { url: '/about', priority: 0.7 },
     { url: '/privacy', priority: 0.7 },
     { url: '/terms', priority: 0.7 },
     { url: '/contact', priority: 0.7 },
     { url: '/faq', priority: 0.8 },
     { url: '/changelog', priority: 0.6 },
+    { url: '/release-notes', priority: 0.6 },
     { url: '/shortcuts', priority: 0.5 },
     { url: '/accessibility', priority: 0.5 },
     { url: '/offline-guide', priority: 0.5 },

@@ -384,7 +384,7 @@ export default function ReduceImageSize() {
                   >
                     {/* Thumbnail */}
                     <div className="h-10 w-10 rounded-lg overflow-hidden bg-ink-100 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 flex-shrink-0">
-                      <img src={r.done ? r.url : r.origUrl} alt="" className="h-full w-full object-cover" />
+                      <img src={r.done ? r.url : r.origUrl} alt="Image preview" className="h-full w-full object-cover" />
                     </div>
 
                     {/* Name */}

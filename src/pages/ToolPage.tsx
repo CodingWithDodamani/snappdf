@@ -40,6 +40,7 @@ export default function ToolPage() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`${tool.name} — iLike2PDF`} />
         <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={`${HOSTNAME}/og-image.png`} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',

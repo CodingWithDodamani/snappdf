@@ -37,7 +37,7 @@ export function FileChips({ files, onRemove, onReorder, thumbs }: Props) {
         >
           {onReorder && <GripVertical className="h-4 w-4 text-ink-400 cursor-grab shrink-0" />}
           {thumbs?.[i] ? (
-            <img src={thumbs[i]} alt="" className="h-10 w-8 object-cover rounded border border-ink-200 dark:border-ink-700" />
+            <img src={thumbs[i]} alt="File thumbnail" className="h-10 w-8 object-cover rounded border border-ink-200 dark:border-ink-700" />
           ) : (
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand-500/10 text-brand-500 shrink-0"><FileText className="h-4 w-4" /></span>
           )}

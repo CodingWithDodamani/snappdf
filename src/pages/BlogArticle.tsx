@@ -37,10 +37,12 @@ export default function BlogArticle() {
         <meta property="og:description" content={post.description} />
         <meta property="og:url" content={url} />
         <meta property="og:site_name" content="iLike2PDF" />
+        <meta property="og:image" content={`${HOSTNAME}/og-image.png`} />
         <meta property="article:published_time" content={post.date} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`${post.title} — iLike2PDF Blog`} />
         <meta name="twitter:description" content={post.description} />
+        <meta name="twitter:image" content={`${HOSTNAME}/og-image.png`} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'Article',

@@ -35,9 +35,11 @@ export default function BlogList() {
         <meta property="og:description" content="Guides, tutorials and articles about PDF tools, document security, image processing and online privacy." />
         <meta property="og:url" content={`${HOSTNAME}/blog`} />
         <meta property="og:site_name" content="iLike2PDF" />
+        <meta property="og:image" content={`${HOSTNAME}/og-image.png`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Blog — iLike2PDF" />
         <meta name="twitter:description" content="Guides, tutorials and articles about PDF tools, document security, image processing and online privacy." />
+        <meta name="twitter:image" content={`${HOSTNAME}/og-image.png`} />
       </Helmet>
       <div className="mx-auto max-w-5xl px-5 sm:px-6 py-14">
         <header className="mb-10">

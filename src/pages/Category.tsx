@@ -82,6 +82,7 @@ export default function Category() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={`${HOSTNAME}/og-image.png`} />
       </Helmet>
       <div className="relative">
         <section className="relative grain">

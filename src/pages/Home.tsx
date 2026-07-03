@@ -27,7 +27,7 @@ export default function Home() {
     }
   }, [])
 
-  const description = 'Merge, split, compress and convert PDFs & images, generate QR codes — 94 free, private, browser-based tools. No uploads, no tracking, works offline.'
+  const description = 'Merge, split, compress and convert PDFs & images, generate QR codes — 99 free, private, browser-based tools. No uploads, no tracking, works offline.'
 
   return (
     <div className="overflow-x-hidden">
@@ -41,9 +41,11 @@ export default function Home() {
         <meta property="og:description" content={description} />
         <meta property="og:url" content={HOSTNAME} />
         <meta property="og:site_name" content="iLike2PDF" />
+        <meta property="og:image" content={`${HOSTNAME}/og-image.png`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="iLike2PDF — Private, Browser-First Document Tools" />
         <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={`${HOSTNAME}/og-image.png`} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
@@ -69,8 +71,21 @@ export default function Home() {
             'https://www.instagram.com/royal_hudga_hallu777/',
           ],
         }) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'iLike2PDF',
+          url: HOSTNAME,
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: {
+              '@type': 'EntryPoint',
+              urlTemplate: `${HOSTNAME}/tool?q={search_term_string}`,
+            },
+            'query-input': 'required name=search_term_string',
+          },
+        }) }} />
       </Helmet>
-      {/* ============ HERO ============ */}
       <section className="relative grain overflow-hidden">
         <div className="absolute inset-0 bg-mesh animate-mesh opacity-70 dark:opacity-100" aria-hidden />
         <div className="absolute inset-0 bg-grid-light dark:bg-grid-dark bg-grid [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_40%,transparent_100%)]" aria-hidden />

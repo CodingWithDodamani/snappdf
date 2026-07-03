@@ -229,7 +229,7 @@ export default function ResizeToSpecific() {
                   <p className="text-xs font-medium truncate">{f.file.name}</p>
                   <p className="text-xs text-ink-500">{formatBytes(f.originalSize)}{f.done && <> → {formatBytes(f.resultSize)}</>}</p>
                   {f.done && f.resultUrl && (
-                    <img src={f.resultUrl} alt="" className="mt-2 h-16 w-16 object-cover rounded border border-ink-200 dark:border-ink-700" />
+                    <img src={f.resultUrl} alt="Preview" className="mt-2 h-16 w-16 object-cover rounded border border-ink-200 dark:border-ink-700" />
                   )}
                 </div>
                 <div className="flex flex-col gap-1">
