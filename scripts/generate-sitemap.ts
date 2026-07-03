@@ -45,6 +45,25 @@ const POPULAR_SLUGS = new Set([
   'timestamp-converter', 'base-converter', 'json-csv',
 ])
 
+// Blog post slugs (keep in sync with src/lib/blog.ts)
+const BLOG_SLUGS = [
+  'how-to-protect-pdf-with-password',
+  'why-client-side-processing-matters',
+  'how-to-compress-pdf-without-losing-quality',
+  'guide-to-merging-multiple-pdfs',
+  'how-to-extract-text-from-pdf',
+  'image-compression-best-practices',
+  'converting-images-to-pdf-guide',
+  'how-qr-codes-work',
+  'understanding-file-formats',
+  'create-passport-photos-at-home',
+  'online-document-security',
+  'how-to-split-pdf',
+  'color-conversion-explained',
+  'how-to-add-watermarks',
+  'why-offline-tools-beat-cloud-uploads',
+]
+
 async function generateSitemap() {
   const smStream = new SitemapStream({ hostname: HOSTNAME })
   const writeStream = createWriteStream(resolve(__dirname, '../dist/sitemap.xml'))
@@ -69,6 +88,8 @@ async function generateSitemap() {
     { url: '/offline-guide', priority: 0.5 },
     { url: '/pwa-install', priority: 0.5 },
     { url: '/licenses', priority: 0.5 },
+    { url: '/disclaimer', priority: 0.6 },
+    { url: '/cookie-policy', priority: 0.6 },
   ]
 
   staticRoutes.forEach((route) => smStream.write(route))
@@ -78,6 +99,16 @@ async function generateSitemap() {
     smStream.write({
       url: `/tool/${slug}`,
       priority: POPULAR_SLUGS.has(slug) ? 0.85 : 0.75,
+      changefreq: 'monthly',
+    })
+  })
+
+  // Blog routes
+  smStream.write({ url: '/blog', priority: 0.8, changefreq: 'weekly' })
+  BLOG_SLUGS.forEach((slug) => {
+    smStream.write({
+      url: `/blog/${slug}`,
+      priority: 0.75,
       changefreq: 'monthly',
     })
   })
