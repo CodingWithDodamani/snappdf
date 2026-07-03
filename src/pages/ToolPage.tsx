@@ -7,7 +7,7 @@ import { ToolShell } from '@/components/ToolShell'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { ToolSkeleton } from '@/components/ui'
 
-const HOSTNAME = 'https://ilike2pdf.pages.dev'
+const HOSTNAME = 'https://ilike2pdf.vercel.app'
 
 export default function ToolPage() {
   const { slug } = useParams()

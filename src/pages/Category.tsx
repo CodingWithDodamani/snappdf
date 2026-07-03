@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 type Pill = 'all' | 'live' | 'new'
 type SortMode = 'default' | 'az' | 'za' | 'popular' | 'new'
 
-const HOSTNAME = 'https://ilike2pdf.pages.dev'
+const HOSTNAME = 'https://ilike2pdf.vercel.app'
 
 export default function Category() {
   const { cat } = useParams()

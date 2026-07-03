@@ -6,7 +6,7 @@ import { Calendar, Clock, ArrowRight, BookOpen } from 'lucide-react'
 import { BLOG_POSTS, BLOG_CATEGORIES, type BlogCategory } from '@/lib/blog'
 import { AdSense } from '@/components/AdSense'
 
-const HOSTNAME = 'https://ilike2pdf.pages.dev'
+const HOSTNAME = 'https://ilike2pdf.vercel.app'
 
 const CATEGORY_COLORS: Record<BlogCategory, string> = {
   privacy: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',

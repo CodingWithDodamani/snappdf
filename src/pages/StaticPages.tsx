@@ -17,7 +17,7 @@ type PageKey =
   | 'shortcuts' | 'accessibility' | 'offline' | 'pwa' | 'licenses'
   | 'disclaimer' | 'cookiePolicy'
 
-const HOSTNAME = 'https://ilike2pdf.pages.dev'
+const HOSTNAME = 'https://ilike2pdf.vercel.app'
 
 const TITLES: Record<PageKey, { title: string; sub: string; description: string; icon: typeof Shield }> = {
   about: { title: 'About iLike2PDF', sub: 'A free, private, browser-first document toolkit.', description: 'Learn about iLike2PDF — a free, private, browser-first document toolkit with 100+ tools that run entirely in your browser. No uploads, no tracking, works offline.', icon: Shield },

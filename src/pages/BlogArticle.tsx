@@ -6,7 +6,7 @@ import { Calendar, Clock, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-rea
 import { getBlogPost, BLOG_POSTS } from '@/lib/blog'
 import { AdSense } from '@/components/AdSense'
 
-const HOSTNAME = 'https://ilike2pdf.pages.dev'
+const HOSTNAME = 'https://ilike2pdf.vercel.app'
 
 export default function BlogArticle() {
   const { slug } = useParams()

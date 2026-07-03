@@ -13,7 +13,7 @@ import { getRecentTools } from '@/lib/storage'
 import { ToolCard } from '@/components/ToolCard'
 import { AdSense } from '@/components/AdSense'
 
-const HOSTNAME = 'https://ilike2pdf.pages.dev'
+const HOSTNAME = 'https://ilike2pdf.vercel.app'
 
 export default function Home() {
   const popular = useMemo(() => popularTools(), [])
