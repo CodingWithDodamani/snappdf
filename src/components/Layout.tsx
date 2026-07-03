@@ -143,11 +143,11 @@ export function Layout() {
 
       {/* Mobile bottom nav */}
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-50 glass-strong border-t border-ink-200/60 dark:border-white/10 pb-[env(safe-area-inset-bottom)]" aria-label="Mobile navigation">
-        <div className="grid grid-cols-5">
+        <div className="grid grid-cols-6">
           {NAV.filter((n) => n.to !== '/about' && n.to !== '/blog').map((n) => (
             <NavLink key={n.to} to={n.to} end={n.end}
-              className={({ isActive }) => cn('flex flex-col items-center gap-0.5 py-3 text-xs font-medium transition focus-ring rounded-lg min-h-[44px] justify-center', isActive ? 'text-brand-500' : 'text-ink-500 dark:text-ink-400')}>
-              {({ isActive }) => (<><n.icon className={cn('h-5 w-5', isActive && 'scale-110')} />{n.label}</>)}
+              className={({ isActive }) => cn('flex flex-col items-center gap-0 py-2 text-[10px] font-medium transition focus-ring rounded-lg min-h-[44px] justify-center', isActive ? 'text-brand-500' : 'text-ink-500 dark:text-ink-400')}>
+              {({ isActive }) => (<><n.icon className={cn('h-4 w-4', isActive && 'scale-110')} />{n.label}</>)}
             </NavLink>
           ))}
         </div>
