@@ -9,6 +9,7 @@ export interface BlogPost {
   readTime: string
   relatedTool?: string
   relatedToolLabel?: string
+  keywords?: string[]
   sections: BlogSection[]
 }
 
@@ -35,6 +36,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '4 min read',
     relatedTool: 'protect-pdf',
     relatedToolLabel: 'Protect PDF',
+    keywords: ['protect pdf', 'pdf password', 'encrypt pdf', 'pdf security'],
     sections: [
       {
         heading: 'Why Password-Protect Your PDFs?',
@@ -100,6 +102,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'privacy',
     date: '2026-06-28',
     readTime: '4 min read',
+    keywords: ['client-side processing', 'privacy', 'browser-based tools', 'no upload'],
     sections: [
       {
         heading: 'The Problem with Cloud-Based Tools',
@@ -151,6 +154,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '4 min read',
     relatedTool: 'compress-pdf',
     relatedToolLabel: 'Compress PDF',
+    keywords: ['compress pdf', 'reduce pdf size', 'pdf optimization', 'shrink pdf'],
     sections: [
       {
         heading: 'Why PDF Files Are So Large',
@@ -210,6 +214,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '4 min read',
     relatedTool: 'merge-pdf',
     relatedToolLabel: 'Merge PDF',
+    keywords: ['merge pdf', 'combine pdf', 'join pdf', 'pdf tools'],
     sections: [
       {
         heading: 'When You Need to Merge PDFs',
@@ -266,6 +271,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '4 min read',
     relatedTool: 'pdf-to-text',
     relatedToolLabel: 'PDF to Text',
+    keywords: ['pdf to text', 'extract text pdf', 'pdf ocr', 'copy text from pdf'],
     sections: [
       {
         heading: 'Why Extract Text from PDFs',
@@ -317,6 +323,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '5 min read',
     relatedTool: 'compress-image',
     relatedToolLabel: 'Compress Image',
+    keywords: ['compress image', 'image optimization', 'reduce image size', 'web performance'],
     sections: [
       {
         heading: 'Why Image Size Matters',
@@ -376,6 +383,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '4 min read',
     relatedTool: 'image-to-pdf',
     relatedToolLabel: 'Image to PDF',
+    keywords: ['image to pdf', 'jpg to pdf', 'png to pdf', 'convert images'],
     sections: [
       {
         heading: 'Common Use Cases',
@@ -424,6 +432,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '5 min read',
     relatedTool: 'qr-generator',
     relatedToolLabel: 'QR Generator',
+    keywords: ['qr code', 'how qr codes work', 'qr code generator', 'barcode'],
     sections: [
       {
         heading: 'What Is a QR Code?',
@@ -477,6 +486,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'guides',
     date: '2026-06-07',
     readTime: '5 min read',
+    keywords: ['file formats', 'pdf vs image', 'png vs jpg', 'webp', 'heic'],
     sections: [
       {
         heading: 'Why File Formats Matter',
@@ -535,6 +545,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '4 min read',
     relatedTool: 'passport-photo',
     relatedToolLabel: 'Passport Photo',
+    keywords: ['passport photo', 'id photo', 'visa photo', 'photo editor'],
     sections: [
       {
         heading: 'Why Make Passport Photos at Home?',
@@ -588,6 +599,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '5 min read',
     relatedTool: 'protect-pdf',
     relatedToolLabel: 'Protect PDF',
+    keywords: ['document security', 'online privacy', 'pdf protection', 'data safety'],
     sections: [
       {
         heading: 'The Risks of Online Document Processing',
@@ -637,6 +649,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '4 min read',
     relatedTool: 'split-pdf',
     relatedToolLabel: 'Split PDF',
+    keywords: ['split pdf', 'extract pages', 'divide pdf', 'pdf pages'],
     sections: [
       {
         heading: 'When You Need to Split a PDF',
@@ -682,6 +695,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '5 min read',
     relatedTool: 'color-converter',
     relatedToolLabel: 'Color Converter',
+    keywords: ['color conversion', 'hex rgb', 'color picker', 'color formats'],
     sections: [
       {
         heading: 'Why Color Formats Matter',
@@ -731,6 +745,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '4 min read',
     relatedTool: 'watermark-pdf',
     relatedToolLabel: 'Watermark PDF',
+    keywords: ['watermark pdf', 'add watermark', 'pdf stamp', 'copyright watermark'],
     sections: [
       {
         heading: 'Why Watermark Your Documents?',
@@ -775,6 +790,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'privacy',
     date: '2026-05-19',
     readTime: '4 min read',
+    keywords: ['offline tools', 'privacy', 'no upload', 'browser-based', 'client-side'],
     sections: [
       {
         heading: 'The Hidden Cost of Cloud Tools',

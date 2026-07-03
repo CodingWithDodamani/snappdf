@@ -49,6 +49,7 @@ export default function Category() {
   const url = `${HOSTNAME}/category/${cat}`
   const title = `${meta.label} — iLike2PDF`
   const description = `${meta.description} ${tools.length} free, private browser-based tools. No uploads, no tracking.`
+  const keywords = `${meta.label.toLowerCase()} tools, ${meta.label.toLowerCase()} online, free ${meta.label.toLowerCase()} tools, browser-based ${meta.label.toLowerCase()}`
 
   const subEntries = Object.entries(subs)
 
@@ -83,6 +84,7 @@ export default function Category() {
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={`${HOSTNAME}/og-image.png`} />
+        <meta name="keywords" content={keywords} />
       </Helmet>
       <div className="relative">
         <section className="relative grain">

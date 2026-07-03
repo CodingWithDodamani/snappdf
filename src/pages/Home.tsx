@@ -27,7 +27,7 @@ export default function Home() {
     }
   }, [])
 
-  const description = 'Merge, split, compress and convert PDFs & images, generate QR codes — 99 free, private, browser-based tools. No uploads, no tracking, works offline.'
+  const description = '99 free, private PDF and image tools — merge, split, compress, convert, QR codes. No uploads, no tracking, works offline.'
 
   return (
     <div className="overflow-x-hidden">

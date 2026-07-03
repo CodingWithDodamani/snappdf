@@ -17,6 +17,7 @@ export interface ToolDef {
   isNew?: boolean
   offline?: boolean
   keywords?: string[]
+  faq?: { q: string; a: string }[]
 }
 
 

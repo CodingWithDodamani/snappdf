@@ -43,14 +43,19 @@ export default function BlogArticle() {
         <meta name="twitter:title" content={`${post.title} — iLike2PDF Blog`} />
         <meta name="twitter:description" content={post.description} />
         <meta name="twitter:image" content={`${HOSTNAME}/og-image.png`} />
+        {post.keywords && post.keywords.length > 0 && (
+          <meta name="keywords" content={post.keywords.join(', ')} />
+        )}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'Article',
           headline: post.title,
           description: post.description,
           datePublished: post.date,
+          dateModified: post.date,
+          image: `${HOSTNAME}/og-image.png`,
           author: { '@type': 'Organization', name: 'iLike2PDF' },
-          publisher: { '@type': 'Organization', name: 'iLike2PDF' },
+          publisher: { '@type': 'Organization', name: 'iLike2PDF', logo: { '@type': 'ImageObject', url: `${HOSTNAME}/ilike2pdf-logo.png` } },
           mainEntityOfPage: url,
         }) }} />
       </Helmet>
@@ -81,7 +86,20 @@ export default function BlogArticle() {
           <p className="text-lg text-ink-500 dark:text-ink-400 leading-relaxed">
             {post.description}
           </p>
+          <div className="flex items-center gap-2 mt-3 text-xs text-ink-400">
+            <span className="font-medium text-ink-600 dark:text-ink-300">By iLike2PDF Team</span>
+            <span>·</span>
+            <span>Last updated {new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+          </div>
         </header>
+
+        {/* Key Takeaway */}
+        {post.sections.length > 0 && post.sections[0].content.length > 0 && (
+          <div className="card p-5 mb-10 border-brand-500/30 bg-brand-500/5">
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2">Key Takeaway</p>
+            <p className="text-sm text-ink-600 dark:text-ink-300 leading-relaxed">{post.sections[0].content[0]}</p>
+          </div>
+        )}
 
         {/* Table of Contents (desktop) */}
         <nav className="hidden lg:block card p-5 mb-10">

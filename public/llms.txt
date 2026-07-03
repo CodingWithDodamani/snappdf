@@ -1,0 +1,123 @@
+# iLike2PDF
+
+> Free, private, browser-first document tools. 99 tools for PDF, image, QR code, and developer tasks. Everything runs client-side — no uploads, no tracking, works offline.
+
+## Tools
+
+### PDF Tools
+- [Merge PDF](/tool/merge-pdf): Combine multiple PDFs into one document with drag-to-reorder
+- [Split PDF](/tool/split-pdf): Extract page ranges from a PDF with visual selection
+- [Compress PDF](/tool/compress-pdf): Reduce PDF file size with quality control and target-size mode
+- [PDF to Image](/tool/pdf-to-image): Render PDF pages to PNG or JPEG images
+- [Image to PDF](/tool/image-to-pdf): Combine JPG/PNG images into a single PDF
+- [Rotate PDF](/tool/rotate-pdf): Fix page orientation with live preview
+- [Watermark PDF](/tool/watermark-pdf): Add text or image watermarks with opacity and rotation
+- [Sign PDF](/tool/sign-pdf): Draw, type, or upload signatures and place them on any page
+- [PDF to Text](/tool/pdf-to-text): Extract all selectable text from a PDF
+- [PDF to Word](/tool/pdf-to-word): Convert PDF to editable Word documents
+- [Protect PDF](/tool/protect-pdf): Encrypt a PDF with a password
+- [Unlock PDF](/tool/unlock-pdf): Remove a known password from an encrypted PDF
+- [Compare PDF](/tool/compare-pdf): Side-by-side PDF comparison with text diff
+- [PDF Annotate](/tool/pdf-annotate): Highlight, underline, and annotate PDF pages
+- [PDF Bookmarks](/tool/pdf-bookmarks): Add and manage table of contents
+- [PDF Metadata](/tool/pdf-metadata): View and edit PDF properties
+- [PDF Crop](/tool/pdf-crop): Trim margins from PDF pages
+- [PDF Page Size](/tool/pdf-page-size): Convert between A4, Letter, A3, Legal and more
+- [Extract Images](/tool/extract-images): Pull images out of a PDF
+- [Extract Pages](/tool/extract-pages): Keep only selected pages
+- [Delete Pages](/tool/delete-pages): Remove specific pages from a PDF
+- [Page Numbers](/tool/page-numbers): Add numbered pages with position controls
+- [Organize PDF](/tool/organize-pdf): Reorder pages on a visual thumbnail board
+- [Markdown to PDF](/tool/markdown-to-pdf): Write Markdown with live preview, export styled PDF
+- [Advanced Compression](/tool/pdf-compress-advanced): Multi-pass compression with DPI control
+
+### Image Tools
+- [Resize Image](/tool/resize-image): Change dimensions with aspect-ratio lock
+- [Compress Image](/tool/compress-image): Reduce file size with quality preview
+- [Convert Format](/tool/convert-image): Convert between PNG, JPEG, WebP and BMP
+- [Crop and Rotate](/tool/crop-image): Trim, rotate and flip images
+- [Passport Photo](/tool/passport-photo): Create compliant ID photos with guide overlays
+- [Remove Background](/tool/remove-background): Cut out subjects with chroma threshold
+- [Background Remover AI](/tool/background-remover): AI-powered background removal
+- [Watermark Image](/tool/watermark-image): Add tiled or single text watermarks
+- [Image Upscaler](/tool/image-upscaler): Upscale to 2x, 3x, or 4x resolution
+- [Signature Maker](/tool/signature-maker): Draw, type, or upload signatures
+- [Increase Image Size](/tool/increase-image-size): Upscale to target file size
+- [Social Media Resizer](/tool/social-media-resizer): Resize for Instagram, Facebook, YouTube and more
+- [Face Blur](/tool/face-blur): Blur or pixelate regions on images
+- [Collage Maker](/tool/collage-maker): Arrange photos into grid layouts
+- [Color Picker](/tool/color-picker): Extract dominant colors from images
+- [Image Metadata](/tool/image-metadata): View EXIF, GPS and camera data
+- [HEIC to JPG](/tool/heic-converter): Convert iPhone HEIC photos
+- [Meme Generator](/tool/meme-generator): Add text overlays to images
+- [Photo to Sketch](/tool/photo-to-sketch): Convert photos to pencil or ink sketches
+- [Color Palette](/tool/color-palette): Extract color palettes from images
+- [Image OCR](/tool/image-ocr): Extract text from images in 11 languages
+- [Batch Compress](/tool/image-compress-batch): Compress multiple images at once
+- [Image Border](/tool/image-border): Add borders and frames to images
+- [Image to Base64](/tool/image-to-base64): Convert to data URI for embedding
+- [Image EXIF Editor](/tool/image-exif-editor): View and remove EXIF metadata
+
+### QR Code Tools
+- [QR Generator](/tool/qr-generator): Create QR codes for URLs, WiFi, vCard and more
+- [QR Scanner](/tool/qr-scanner): Scan QR codes from camera or images
+- [QR Batch](/tool/qr-batch): Generate many QR codes at once
+- [QR Customizer](/tool/qr-customizer): Styled QR with colors, gradients and logos
+- [Barcode Generator](/tool/barcode-generator): Code 128, EAN-13 and Code 39 barcodes
+- [WiFi QR Code](/tool/wifi-qr): Share WiFi credentials via QR
+- [vCard QR Code](/tool/vcard-qr): Share contact info via QR
+- [QR to PDF](/tool/qr-to-pdf): Export QR codes as printable PDF
+- [QR Scanner Enhanced](/tool/qr-scanner-enhanced): Camera and upload QR scanning
+
+### Developer Tools
+- [JSON Formatter](/tool/json-formatter): Validate, pretty-print and explore JSON
+- [Base64 Encode/Decode](/tool/base64): Encode text and files to Base64
+- [Hash Generator](/tool/hash-generator): Generate SHA-1, SHA-256, SHA-384, SHA-512
+- [UUID Generator](/tool/uuid-generator): Generate v4, v1, short and nano IDs
+- [Timestamp Converter](/tool/timestamp-converter): Convert between Unix timestamps and dates
+- [Base Converter](/tool/base-converter): Convert between binary, hex, octal and more
+- [Color Converter](/tool/color-converter): Convert between HEX, RGB, HSL, HSV, CMYK
+- [Regex Tester](/tool/regex-tester): Test regular expressions with live matching
+- [Markdown Preview](/tool/markdown-preview): Write Markdown with live HTML preview
+- [CSV Viewer](/tool/csv-viewer): View, sort and search CSV files
+- [Text Diff](/tool/text-diff): Compare texts with character, word or line diff
+- [CSS Gradient Generator](/tool/css-gradient-generator): Create CSS gradients with preview
+- [Box Shadow Generator](/tool/box-shadow-generator): Design CSS box shadows
+- [SVG to PNG](/tool/svg-to-png): Convert SVG to PNG with scale control
+- [Cron Generator](/tool/cron-generator): Build cron expressions visually
+- [Favicon Generator](/tool/favicon-generator): Generate favicons in all sizes
+- [JSON CSV](/tool/json-csv): Convert between JSON and CSV formats
+- [Lorem Ipsum](/tool/lorem-ipsum): Generate placeholder text
+- [Scientific Calculator](/tool/scientific-calculator): Full scientific calculator
+- [Heatmap Generator](/tool/heatmap-generator): Create heatmap visualizations
+- [Color Blindness Simulator](/tool/color-blindness): Simulate color vision deficiencies
+
+### Utility Tools
+- [Currency Converter](/tool/currency-converter): Real-time rates for 170+ currencies
+- [Unit Converter](/tool/unit-converter): Convert 100+ units across 9 categories
+- [Password Generator](/tool/password-generator): Cryptographically secure passwords
+- [Text to Speech](/tool/text-to-speech): 3 TTS engines including neural voices
+- [Text Counter](/tool/text-counter): Count words, characters and reading time
+- [Age Calculator](/tool/age-calculator): Calculate exact age with zodiac sign
+- [BMI Calculator](/tool/bmi-calculator): Calculate body mass index
+- [Loan Calculator](/tool/loan-calculator): Monthly payments and amortization
+- [Tip Calculator](/tool/tip-calculator): Calculate tips and split bills
+- [File Size Calculator](/tool/file-size): Convert between bytes, KB, MB and GB
+- [Document Checker](/tool/document-size): Inspect file size, type and dimensions
+- [Random Generator](/tool/random-number): Generate random numbers and strings
+- [Dice Roller](/tool/dice-roller): Roll virtual dice with history
+- [Roman Numeral Converter](/tool/roman-numeral): Convert between decimal and Roman
+- [Stopwatch](/tool/stopwatch): Precision stopwatch with lap tracking
+- [Text to Handwriting](/tool/text-to-handwriting): Convert text to realistic handwriting
+- [Currency Chart](/tool/currency-chart): Visualize exchange rate trends
+- [Image to Text OCR](/tool/image-ocr): Extract text from images
+
+## Blog
+- [Blog](/blog): Guides, tutorials and articles about PDF tools, document security, image processing and online privacy
+
+## Pages
+- [About](/about): About iLike2PDF
+- [FAQ](/faq): Frequently asked questions
+- [Privacy Policy](/privacy): How iLike2PDF handles data
+- [Terms](/terms): Terms of service
+- [Changelog](/changelog): What's new and what's coming

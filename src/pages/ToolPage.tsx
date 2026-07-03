@@ -41,6 +41,9 @@ export default function ToolPage() {
         <meta name="twitter:title" content={`${tool.name} — iLike2PDF`} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={`${HOSTNAME}/og-image.png`} />
+        {tool.keywords && tool.keywords.length > 0 && (
+          <meta name="keywords" content={tool.keywords.join(', ')} />
+        )}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'SoftwareApplication',

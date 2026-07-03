@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronRight, Shield, WifiOff } from 'lucide-react'
+import { ChevronRight, ChevronDown, Shield, WifiOff } from 'lucide-react'
 import type { ToolDef } from '@/lib/types'
 import { CATEGORY_META } from '@/lib/tools'
 import { AdSense } from './AdSense'
@@ -7,6 +8,9 @@ import { AdSense } from './AdSense'
 export function ToolShell({ tool, children }: { tool: ToolDef; children: React.ReactNode }) {
   const Icon = tool.icon
   const meta = CATEGORY_META[tool.category]
+  const faq = tool.faq
+  const [openFaq, setOpenFaq] = useState<number | null>(null)
+
   return (
     <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 pt-5 pb-8">
       <nav className="flex items-center gap-1.5 text-[11px] text-ink-500 mb-3" aria-label="Breadcrumb">
@@ -59,6 +63,43 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: React.R
           </div>
         </aside>
       </div>
+
+      {faq && faq.length > 0 && (
+        <>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: faq.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: f.a,
+              },
+            })),
+          }) }} />
+          <div className="mt-10 max-w-3xl mx-auto">
+            <h2 className="font-display text-lg font-bold mb-4">Frequently Asked Questions</h2>
+            <div className="grid gap-3">
+              {faq.map((f, i) => (
+                <div key={i} className="card overflow-hidden">
+                  <button
+                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                    aria-expanded={openFaq === i}
+                    className="w-full flex items-center justify-between gap-3 p-4 text-left focus-ring"
+                  >
+                    <span className="font-semibold text-sm">{f.q}</span>
+                    <ChevronDown className={`h-4 w-4 text-ink-400 shrink-0 transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
+                  </button>
+                  {openFaq === i && (
+                    <div className="px-4 pb-4 text-sm text-ink-600 dark:text-ink-300 leading-relaxed">{f.a}</div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
     </div>
   )
 }
