@@ -22,15 +22,15 @@ interface ApiSource {
   cors?: boolean
 }
 
-const API_KEY = 'c2155ef5aa8cbcca8c9e1cae'
+const API_KEY = import.meta.env.VITE_EXCHANGE_RATE_API_KEY as string | undefined
 
 const API_SOURCES: ApiSource[] = [
-  // 1. Exchange Rate API (user's key) — primary source, real-time daily updates
-  {
+  // 1. Exchange Rate API (env key) — primary source, real-time daily updates
+  ...(API_KEY ? [{
     name: 'Exchange Rate API',
     url: () => `https://v6.exchangerate-api.com/v6/${API_KEY}/latest/USD`,
-    parse: (data) => ({ rates: data.conversion_rates, base: data.base_code }),
-  },
+    parse: (data: any) => ({ rates: data.conversion_rates, base: data.base_code }),
+  }] : []),
   // 2. Currency-API (fawazahmed0) — 150+ currencies, no limits, CORS ✓
   {
     name: 'Currency-API',
@@ -196,17 +196,19 @@ function getFlag(code: string): string {
 
 // ─── Historical Rates (Exchange Rate API + Frankfurter fallback) ────────────
 async function fetchHistoricalRates(date: string, base = 'USD'): Promise<Record<string, number> | null> {
-  // Try Exchange Rate API first (user's key)
-  try {
-    const res = await fetch(
-      `https://v6.exchangerate-api.com/v6/${API_KEY}/historical/${date}`,
-      { signal: AbortSignal.timeout(8000) }
-    )
-    if (res.ok) {
-      const data = await res.json()
-      if (data.conversion_rates) return data.conversion_rates
-    }
-  } catch { /* primary API failed, try fallback */ }
+  // Try Exchange Rate API first (env key)
+  if (API_KEY) {
+    try {
+      const res = await fetch(
+        `https://v6.exchangerate-api.com/v6/${API_KEY}/historical/${date}`,
+        { signal: AbortSignal.timeout(8000) }
+      )
+      if (res.ok) {
+        const data = await res.json()
+        if (data.conversion_rates) return data.conversion_rates
+      }
+    } catch { /* primary API failed, try fallback */ }
+  }
 
   // Fallback to Frankfurter (ECB historical)
   try {

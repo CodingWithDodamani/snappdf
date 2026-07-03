@@ -18,7 +18,8 @@ node_modules/
 
 # env
 .env
-.env.production
+.env.*
+!.env.example
 .dev.vars
 
 # logs
@@ -33,6 +34,11 @@ lerna-debug.log*
 # misc
 .DS_Store
 .pm2/
+*.pem
+*.key
+*.cert
+*.p12
+*.pfx
 
 # e2e
 test-results/

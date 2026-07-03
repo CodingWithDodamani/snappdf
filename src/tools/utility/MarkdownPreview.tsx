@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import DOMPurify from 'dompurify'
 import { Eye, Code2, Copy, Check } from 'lucide-react'
 import { Section } from '@/components/ui'
 import { cn } from '@/lib/utils'
@@ -159,7 +160,7 @@ export default function MarkdownPreview() {
             [&_table]:w-full [&_table]:text-sm [&_th]:text-left [&_th]:font-medium [&_th]:py-2 [&_th]:border-b [&_td]:py-2 [&_td]:border-b
             [&_li]:ml-4 [&_ul]:list-disc [&_ol]:list-decimal [&_li]:mb-1
             [&_img]:max-w-full [&_img]:rounded-xl"
-            dangerouslySetInnerHTML={{ __html: html }} />
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }} />
         </div>
       </div>
     </Section>
