@@ -29,10 +29,12 @@
 
 ### Platform
 - **Premium landing page** — animated hero, category grid, popular tools, features, comparison table, testimonials, open-source/PWA sections, FAQ teaser, footer.
-- **Command Palette (Ctrl/⌘ K)** — fuzzy search across all tools and navigation.
+- **Command Palette (Ctrl/⌘ K)** — fuzzy search across all tools, navigation and blog articles.
 - **Smart File Router** — detect dropped file type (PDF/image/QR) and suggest best tools.
 - **Theme** — light / dark with persisted preference.
 - **Installable PWA** — works fully offline after first visit.
+- **Blog** — 15 SEO-optimized articles covering PDF security, image processing, QR codes and online privacy. Content-rich pages for AdSense approval.
+- **Google AdSense** — ad placements on home page, tool pages, blog articles and blog list (responsive, lazy-loaded).
 
 
 ## Functional Entry URIs
@@ -41,7 +43,9 @@
 | `/` | Landing page |
 | `/category/:cat` | Tool grid for a category (`pdf`, `image`, `qr`, `dev`, `utility`) with search |
 | `/tool/:slug` | A specific tool (e.g. `/tool/merge-pdf`, `/tool/qr-generator`) — invalid slugs render 404 |
-| `/about` `/privacy` `/terms` `/contact` | Company / legal pages |
+| `/blog` | Blog index with category filters |
+| `/blog/:slug` | Blog article (e.g. `/blog/how-to-compress-pdf-without-losing-quality`) |
+| `/about` `/privacy` `/terms` `/contact` `/disclaimer` `/cookie-policy` | Company / legal pages |
 | `/faq` `/changelog` `/shortcuts` `/accessibility` | Help & info pages |
 | `/offline-guide` `/pwa-install` `/licenses` | Offline & open-source info |
 | `*` | 404 Not Found |
