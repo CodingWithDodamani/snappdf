@@ -985,6 +985,20 @@ export default function StaticPage({ page }: { page: string }) {
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={meta.description} />
       </Helmet>
+      {page === 'faq' && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: FAQS.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: typeof f.a === 'string' ? f.a : '',
+            },
+          })),
+        }) }} />
+      )}
       <div className="mx-auto max-w-3xl px-5 sm:px-6 py-14">
         <header className="mb-10">
           <div className="flex items-center gap-4 mb-3">

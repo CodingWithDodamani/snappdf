@@ -55,6 +55,18 @@ export default function Home() {
           browserRequirements: 'Requires a modern web browser with JavaScript enabled',
           softwareHelp: { '@type': 'CreativeWork', url: `${HOSTNAME}/faq` },
         }) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: 'iLike2PDF',
+          url: HOSTNAME,
+          logo: `${HOSTNAME}/ilike2pdf-logo.png`,
+          sameAs: [
+            'https://github.com/CodingWithDodamani',
+            'https://www.linkedin.com/in/halludodamani/',
+            'https://www.instagram.com/royal_hudga_hallu777/',
+          ],
+        }) }} />
       </Helmet>
       {/* ============ HERO ============ */}
       <section className="relative grain overflow-hidden">
