@@ -47,6 +47,9 @@ export function Layout() {
 
   return (
     <div className="min-h-dvh flex flex-col">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-4 focus:left-4 focus:bg-brand-500 focus:text-white focus:px-4 focus:py-2 focus:rounded-xl focus:font-semibold focus:shadow-lg">
+        Skip to content
+      </a>
       {/* Top nav */}
       <header className="sticky top-0 z-50 glass border-b border-ink-200/50 dark:border-white/[0.06]">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 h-[4.5rem] flex items-center gap-3">
@@ -121,7 +124,7 @@ export function Layout() {
         </AnimatePresence>
       </header>
 
-      <main className="flex-1 pb-20 md:pb-0">
+      <main id="main-content" className="flex-1 pb-20 md:pb-0">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
