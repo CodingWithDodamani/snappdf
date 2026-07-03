@@ -13,6 +13,7 @@ const StaticPage = lazy(() => import('./pages/StaticPages'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const BlogList = lazy(() => import('./pages/BlogList'))
 const BlogArticle = lazy(() => import('./pages/BlogArticle'))
+const PillarPage = lazy(() => import('./pages/PillarPage'))
 
 function Loading() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
                 <Route path="/tool/:slug" element={<ToolPage />} />
                 <Route path="/blog" element={<BlogList />} />
                 <Route path="/blog/:slug" element={<BlogArticle />} />
+                <Route path="/guides/:slug" element={<PillarPage />} />
                 <Route path="/about" element={<StaticPage page="about" />} />
                 <Route path="/privacy" element={<StaticPage page="privacy" />} />
                 <Route path="/terms" element={<StaticPage page="terms" />} />

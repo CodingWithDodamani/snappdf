@@ -116,6 +116,16 @@ async function generateSitemap() {
     })
   })
 
+  // Pillar/guide routes
+  const PILLAR_SLUGS = ['pdf-tools', 'image-tools', 'qr-tools', 'developer-tools', 'online-tools']
+  PILLAR_SLUGS.forEach((slug) => {
+    smStream.write({
+      url: `/guides/${slug}`,
+      priority: 0.85,
+      changefreq: 'monthly',
+    })
+  })
+
   smStream.end()
   await streamToPromise(smStream)
   console.log('sitemap.xml generated at dist/sitemap.xml')

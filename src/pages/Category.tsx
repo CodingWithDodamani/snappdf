@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Navigate, useParams } from 'react-router-dom'
+import { Navigate, useParams, Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { Search, SlidersHorizontal } from 'lucide-react'
 import { CATEGORY_META, SUBCATEGORY_META, toolsByCategory } from '@/lib/tools'
@@ -10,6 +10,14 @@ type Pill = 'all' | 'live' | 'new'
 type SortMode = 'default' | 'az' | 'za' | 'popular' | 'new'
 
 const HOSTNAME = 'https://ilike2pdf.vercel.app'
+
+const PILLAR_MAP: Record<string, string> = {
+  pdf: 'pdf-tools',
+  image: 'image-tools',
+  qr: 'qr-tools',
+  dev: 'developer-tools',
+  utility: 'online-tools',
+}
 
 export default function Category() {
   const { cat } = useParams()
@@ -97,6 +105,11 @@ export default function Category() {
             </span>
             <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight mt-3">{meta.label}</h1>
             <p className="text-ink-500 dark:text-ink-400 mt-2 max-w-xl mx-auto text-sm">{meta.description}</p>
+            {PILLAR_MAP[cat] && (
+              <Link to={`/guides/${PILLAR_MAP[cat]}`} className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-500 hover:text-brand-600 transition mt-2">
+                Read the complete guide →
+              </Link>
+            )}
 
             <div className="flex items-center justify-center gap-2 mt-6">
               <div className="relative flex-1 max-w-md">
