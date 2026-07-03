@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight, Shield, Keyboard, WifiOff } from 'lucide-react'
+import { ChevronRight, Shield, WifiOff } from 'lucide-react'
 import type { ToolDef } from '@/lib/types'
 import { CATEGORY_META } from '@/lib/tools'
 import { AdSense } from './AdSense'
@@ -8,7 +8,7 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: React.R
   const Icon = tool.icon
   const meta = CATEGORY_META[tool.category]
   return (
-    <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 pt-5 pb-8">
+    <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 pt-5 pb-8">
       <nav className="flex items-center gap-1.5 text-[11px] text-ink-500 mb-3" aria-label="Breadcrumb">
         <Link to="/" className="hover:text-brand-500 transition-colors">Home</Link>
         <ChevronRight className="h-3 w-3 text-ink-400" aria-hidden />
@@ -38,27 +38,24 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: React.R
 
       <p className="text-xs text-ink-500 dark:text-ink-400 leading-relaxed mb-4">{tool.description}</p>
 
-      <AdSense slot="0000000002" format="auto" />
+      <AdSense slot="0000000002" format="728x90" label="Advertisement" className="mb-5" />
 
-      <div className="lg:grid lg:grid-cols-[1fr_200px] lg:gap-6">
-        <div className="min-w-0">
-          {children}
+      <div className="lg:grid lg:grid-cols-[300px_1fr_300px] lg:gap-5">
+        <aside className="hidden lg:block" aria-label="Advertisement">
+          <div className="sticky top-24">
+            <AdSense slot="0000000005" format="auto" label="Advertisement" />
+          </div>
+        </aside>
+
+        <div className="min-w-0 flex justify-center">
+          <div className="w-full max-w-4xl">
+            {children}
+          </div>
         </div>
-        <aside className="hidden lg:block space-y-3" aria-label="Tool tips">
-          <div className="card p-3 space-y-2">
-            <p className="text-[11px] font-semibold text-ink-500 dark:text-ink-400 uppercase tracking-wide flex items-center gap-1.5">
-              <Keyboard className="h-3 w-3" /> Shortcuts
-            </p>
-            <div className="space-y-1.5 text-[11px] text-ink-500 dark:text-ink-400">
-              <div className="flex items-center gap-2">
-                <kbd className="px-1.5 py-0.5 rounded bg-ink-100 dark:bg-ink-800 text-ink-600 dark:text-ink-300 font-mono text-[10px]">Ctrl+O</kbd>
-                <span>Open file</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <kbd className="px-1.5 py-0.5 rounded bg-ink-100 dark:bg-ink-800 text-ink-600 dark:text-ink-300 font-mono text-[10px]">Ctrl+S</kbd>
-                <span>Save result</span>
-              </div>
-            </div>
+
+        <aside className="hidden lg:block" aria-label="Advertisement">
+          <div className="sticky top-24">
+            <AdSense slot="0000000006" format="auto" label="Advertisement" />
           </div>
         </aside>
       </div>
