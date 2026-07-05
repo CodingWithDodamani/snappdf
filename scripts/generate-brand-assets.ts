@@ -60,17 +60,26 @@ async function run() {
     .toFile(join(ICONS_DIR, 'apple-touch-icon.png'))
   console.log('✅ apple-touch-icon.png (180×180)')
 
-  // Favicon (SVG wrapping the PNG as base64 for best quality)
-  const favPng = await sharp(SOURCE)
-    .resize(64, 64, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .png()
-    .toBuffer()
-  const b64 = favPng.toString('base64')
+  // Favicon — clean vector SVG derived from the brand gradient
   const svgFav = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <image href="data:image/png;base64,${b64}" width="64" height="64"/>
+  <defs>
+    <linearGradient id="fg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#08080f"/>
+  <path d="M16 8h24l10 10v36c0 3-2 5-5 5H16c-3 0-5-2-5-5V13c0-3 2-5 5-5z" fill="none" stroke="url(#fg)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M40 8v10h10" fill="none" stroke="url(#fg)" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="28" cy="36" r="12" fill="none" stroke="url(#fg)" stroke-width="2.5"/>
+  <circle cx="28" cy="36" r="7" fill="none" stroke="url(#fg)" stroke-width="1.2" stroke-dasharray="3,2.5"/>
+  <line x1="28" y1="24" x2="28" y2="48" stroke="url(#fg)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+  <line x1="16" y1="36" x2="40" y2="36" stroke="url(#fg)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+  <line x1="19.5" y1="27.5" x2="36.5" y2="44.5" stroke="url(#fg)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+  <line x1="19.5" y1="44.5" x2="36.5" y2="27.5" stroke="url(#fg)" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
 </svg>`
   writeFileSync(join(PUBLIC, 'favicon.svg'), svgFav)
-  console.log('✅ favicon.svg')
+  console.log('✅ favicon.svg (clean vector)')
 
   // OG Image (1200×630) - crop just the document icon from source, place on dark background
   const sourceMeta = await sharp(SOURCE).metadata()
@@ -147,7 +156,7 @@ async function run() {
         input: Buffer.from(
           `<svg width="${ogW}" height="${ogH}">
             <text x="600" y="260" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="82" fill="white" text-anchor="middle">iLike2PDF</text>
-            <text x="600" y="315" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="26" fill="rgba(255,255,255,0.55)">40+ tools · 100% private · works offline</text>
+            <text x="600" y="315" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="26" fill="rgba(255,255,255,0.55)">99 tools · 100% private · works offline</text>
             <g transform="translate(600, 355)">
               <rect x="0" y="0" width="118" height="36" rx="18" fill="rgba(225,29,72,0.12)" stroke="rgba(225,29,72,0.25)" stroke-width="1"/>
               <text x="14" y="24" font-family="system-ui, sans-serif" font-weight="600" font-size="15" fill="#fb7185">No uploads</text>
