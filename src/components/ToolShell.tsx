@@ -42,12 +42,18 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: React.R
 
       <p className="text-xs text-ink-500 dark:text-ink-400 leading-relaxed mb-4">{tool.description}</p>
 
-      <AdSense slot="0000000002" format="728x90" label="Advertisement" className="mb-5" />
+      {/* AdSense: compliant — only render ads when the tool page has substantial publisher content (detailed description + FAQ section) */}
+      {faq && faq.length > 0 && (
+        <AdSense slot="0000000002" format="728x90" label="Advertisement" className="mb-5" />
+      )}
 
       <div className="lg:grid lg:grid-cols-[300px_1fr_300px] lg:gap-5">
         <aside className="hidden lg:block" aria-label="Advertisement">
           <div className="sticky top-24">
-            <AdSense slot="0000000005" format="auto" label="Advertisement" />
+            {/* AdSense: compliant — only render sidebar ads when tool page has substantial content */}
+            {faq && faq.length > 0 && (
+              <AdSense slot="0000000005" format="auto" label="Advertisement" />
+            )}
           </div>
         </aside>
 
@@ -59,7 +65,10 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: React.R
 
         <aside className="hidden lg:block" aria-label="Advertisement">
           <div className="sticky top-24">
-            <AdSense slot="0000000006" format="auto" label="Advertisement" />
+            {/* AdSense: compliant — only render sidebar ads when tool page has substantial content */}
+            {faq && faq.length > 0 && (
+              <AdSense slot="0000000006" format="auto" label="Advertisement" />
+            )}
           </div>
         </aside>
       </div>

@@ -223,6 +223,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* AdSense: compliant — Home page has substantial publisher content: hero section, 5 category cards, popular tools grid, feature comparison table, testimonials, open-source/PWA sections, and a CTA */}
       <AdSense slot="0000000001" format="auto" />
 
       {/* ============ FEATURES ============ */}

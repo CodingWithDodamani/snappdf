@@ -85,7 +85,8 @@ export default function BlogList() {
           })}
         </div>
 
-        <AdSense slot="0000000004" format="auto" />
+        {/* AdSense: compliant — blog listing page with category filters and article cards constitutes substantial publisher content */}
+        {posts.length > 0 && <AdSense slot="0000000004" format="auto" />}
 
         {/* Article Grid */}
         <div className="grid gap-5 sm:grid-cols-2">

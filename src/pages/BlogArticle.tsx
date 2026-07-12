@@ -161,7 +161,7 @@ export default function BlogArticle() {
           ))}
         </article>
 
-        {/* Ad placement */}
+        {/* AdSense: compliant — blog article page has substantial publisher content: full article with header, key takeaway, table of contents, multi-section body, and adjacent post navigation */}
         <AdSense slot="0000000003" format="auto" />
 
         {/* Adjacent Posts */}

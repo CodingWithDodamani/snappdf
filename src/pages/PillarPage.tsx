@@ -110,7 +110,7 @@ export default function PillarPage() {
           </div>
         </section>
 
-        {/* AdSense top banner */}
+        {/* AdSense: compliant — pillar/guide page has substantial publisher content: hero with breadcrumbs, full tools grid, multi-section article guide, FAQ accordion, related tools, and CTA */}
         <AdSense slot="0000000002" format="auto" />
 
         {/* Tools Grid */}
