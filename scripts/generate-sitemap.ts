@@ -46,23 +46,32 @@ const POPULAR_SLUGS = new Set([
   'timestamp-converter', 'base-converter', 'json-csv',
 ])
 
-// Blog post slugs (keep in sync with src/lib/blog.ts)
-const BLOG_SLUGS = [
-  'how-to-protect-pdf-with-password',
-  'why-client-side-processing-matters',
-  'how-to-compress-pdf-without-losing-quality',
-  'guide-to-merging-multiple-pdfs',
-  'how-to-extract-text-from-pdf',
-  'image-compression-best-practices',
-  'converting-images-to-pdf-guide',
-  'how-qr-codes-work',
-  'understanding-file-formats',
-  'create-passport-photos-at-home',
-  'online-document-security',
-  'how-to-split-pdf',
-  'color-conversion-explained',
-  'how-to-add-watermarks',
-  'why-offline-tools-beat-cloud-uploads',
+// Blog posts with dates for lastmod (keep in sync with src/lib/blog.ts)
+const BLOG_POSTS = [
+  { slug: 'how-to-protect-pdf-with-password', date: '2026-07-01' },
+  { slug: 'why-client-side-processing-matters', date: '2026-06-28' },
+  { slug: 'how-to-compress-pdf-without-losing-quality', date: '2026-06-25' },
+  { slug: 'guide-to-merging-multiple-pdfs', date: '2026-06-22' },
+  { slug: 'how-to-extract-text-from-pdf', date: '2026-06-19' },
+  { slug: 'image-compression-best-practices', date: '2026-06-16' },
+  { slug: 'converting-images-to-pdf-guide', date: '2026-06-13' },
+  { slug: 'how-qr-codes-work', date: '2026-06-10' },
+  { slug: 'understanding-file-formats', date: '2026-06-07' },
+  { slug: 'create-passport-photos-at-home', date: '2026-06-04' },
+  { slug: 'online-document-security', date: '2026-06-01' },
+  { slug: 'how-to-split-pdf', date: '2026-05-28' },
+  { slug: 'color-conversion-explained', date: '2026-05-25' },
+  { slug: 'how-to-add-watermarks', date: '2026-05-22' },
+  { slug: 'why-offline-tools-beat-cloud-uploads', date: '2026-05-19' },
+]
+
+// Pillar pages (guides) - use a reasonable recent date
+const PILLAR_PAGES = [
+  { slug: 'pdf-tools', lastmod: '2026-07-15' },
+  { slug: 'image-tools', lastmod: '2026-07-15' },
+  { slug: 'qr-tools', lastmod: '2026-07-15' },
+  { slug: 'developer-tools', lastmod: '2026-07-15' },
+  { slug: 'online-tools', lastmod: '2026-07-15' },
 ]
 
 async function generateSitemap() {
@@ -71,28 +80,29 @@ async function generateSitemap() {
 
   smStream.pipe(writeStream)
 
-  // Static routes
+  // Static routes with lastmod
+  const today = new Date().toISOString().split('T')[0]
   const staticRoutes = [
-    { url: '/', changefreq: 'daily', priority: 1.0 },
-    { url: '/category/pdf', priority: 0.9 },
-    { url: '/category/image', priority: 0.9 },
-    { url: '/category/qr', priority: 0.9 },
-    { url: '/category/utility', priority: 0.9 },
-    { url: '/category/dev', priority: 0.9 },
-    { url: '/about', priority: 0.7 },
-    { url: '/privacy', priority: 0.7 },
-    { url: '/terms', priority: 0.7 },
-    { url: '/contact', priority: 0.7 },
-    { url: '/faq', priority: 0.8 },
-    { url: '/changelog', priority: 0.6 },
-    { url: '/release-notes', priority: 0.6 },
-    { url: '/shortcuts', priority: 0.5 },
-    { url: '/accessibility', priority: 0.5 },
-    { url: '/offline-guide', priority: 0.5 },
-    { url: '/pwa-install', priority: 0.5 },
-    { url: '/licenses', priority: 0.5 },
-    { url: '/disclaimer', priority: 0.6 },
-    { url: '/cookie-policy', priority: 0.6 },
+    { url: '/', changefreq: 'daily', priority: 1.0, lastmod: today },
+    { url: '/category/pdf', priority: 0.9, lastmod: today },
+    { url: '/category/image', priority: 0.9, lastmod: today },
+    { url: '/category/qr', priority: 0.9, lastmod: today },
+    { url: '/category/utility', priority: 0.9, lastmod: today },
+    { url: '/category/dev', priority: 0.9, lastmod: today },
+    { url: '/about', priority: 0.7, lastmod: '2026-07-01' },
+    { url: '/privacy', priority: 0.7, lastmod: '2026-07-01' },
+    { url: '/terms', priority: 0.7, lastmod: '2026-07-01' },
+    { url: '/contact', priority: 0.7, lastmod: '2026-07-01' },
+    { url: '/faq', priority: 0.8, lastmod: '2026-07-01' },
+    { url: '/changelog', priority: 0.6, lastmod: today },
+    { url: '/release-notes', priority: 0.6, lastmod: today },
+    { url: '/shortcuts', priority: 0.5, lastmod: '2026-07-01' },
+    { url: '/accessibility', priority: 0.5, lastmod: '2026-07-01' },
+    { url: '/offline-guide', priority: 0.5, lastmod: '2026-07-01' },
+    { url: '/pwa-install', priority: 0.5, lastmod: '2026-07-01' },
+    { url: '/licenses', priority: 0.5, lastmod: '2026-07-01' },
+    { url: '/disclaimer', priority: 0.6, lastmod: '2026-07-01' },
+    { url: '/cookie-policy', priority: 0.6, lastmod: '2026-07-01' },
   ]
 
   staticRoutes.forEach((route) => smStream.write(route))
@@ -103,26 +113,28 @@ async function generateSitemap() {
       url: `/tool/${slug}`,
       priority: POPULAR_SLUGS.has(slug) ? 0.85 : 0.75,
       changefreq: 'monthly',
+      lastmod: today,
     })
   })
 
-  // Blog routes
-  smStream.write({ url: '/blog', priority: 0.8, changefreq: 'weekly' })
-  BLOG_SLUGS.forEach((slug) => {
+  // Blog routes with lastmod from actual post dates
+  smStream.write({ url: '/blog', priority: 0.8, changefreq: 'weekly', lastmod: today })
+  BLOG_POSTS.forEach((post) => {
     smStream.write({
-      url: `/blog/${slug}`,
+      url: `/blog/${post.slug}`,
       priority: 0.75,
       changefreq: 'monthly',
+      lastmod: post.date,
     })
   })
 
-  // Pillar/guide routes
-  const PILLAR_SLUGS = ['pdf-tools', 'image-tools', 'qr-tools', 'developer-tools', 'online-tools']
-  PILLAR_SLUGS.forEach((slug) => {
+  // Pillar/guide routes with lastmod
+  PILLAR_PAGES.forEach((page) => {
     smStream.write({
-      url: `/guides/${slug}`,
+      url: `/guides/${page.slug}`,
       priority: 0.85,
       changefreq: 'monthly',
+      lastmod: page.lastmod,
     })
   })
 

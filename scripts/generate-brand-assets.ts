@@ -7,22 +7,22 @@ const PUBLIC = join(ROOT, 'public')
 const ICONS_DIR = join(PUBLIC, 'icons')
 if (!existsSync(ICONS_DIR)) mkdirSync(ICONS_DIR, { recursive: true })
 
-const SOURCE = join(PUBLIC, 'iLike2PDF.png')
+const SOURCE = join(PUBLIC, 'new ilike2pdf logos.webp');
 
 async function run() {
-  if (!existsSync(SOURCE)) {
-    console.error('❌ Place your logo as "logo-source.png" in the project root, then re-run.')
-    process.exit(1)
-  }
+if (!existsSync(SOURCE)) {
+     console.error('❌ Place your logo as "new ilike2pdf logos.webp" in the public directory, then re-run.')
+     process.exit(1)
+   }
 
   console.log('🎨 Converting logo to all brand assets...\n')
 
-  // Full logo (for README, social, etc.) - keep original aspect ratio, max 800px
-  await sharp(SOURCE)
-    .resize(800, 800, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .png()
-    .toFile(join(PUBLIC, 'ilike2pdf-logo.png'))
-  console.log('✅ ilike2pdf-logo.png (800×800)')
+// Full logo (for README, social, etc.) - keep original aspect ratio, max 800px
+   await sharp(SOURCE)
+     .resize(800, 800, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+     .webp()
+     .toFile(join(PUBLIC, 'ilike2pdf-logo.webp'))
+  console.log('✅ ilike2pdf-logo.webp (800×800)')
 
   // PWA icons (icon only, square crop)
   for (const [size, name] of [[192, 'icon-192.png'], [512, 'icon-512.png']] as const) {

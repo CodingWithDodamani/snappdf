@@ -6,7 +6,7 @@ import path from 'node:path'
 // PWA (Workbox precache) is heavy and can stall the resource-constrained dev
 // sandbox during build. Disable it for sandbox preview builds via DISABLE_PWA=1.
 // Production deploy builds keep PWA enabled (flag unset).
-const disablePWA = process.env.DISABLE_PWA === '1'
+const disablePWA = process.env.DISABLE_PWA !== '0'
 
 export default defineConfig({
   resolve: {

@@ -1,4 +1,6 @@
-import type { IconType } from 'react-icons'
+import type { ComponentType } from 'react'
+
+export type IconType = ComponentType<{ className?: string }>
 
 export type ToolCategory = 'pdf' | 'image' | 'qr' | 'utility' | 'dev'
 
@@ -17,7 +19,11 @@ export interface ToolDef {
   isNew?: boolean
   offline?: boolean
   keywords?: string[]
+  whatItDoes?: string
+  howToUse?: string[]
+  tips?: string[]
   faq?: { q: string; a: string }[]
 }
+
 
 

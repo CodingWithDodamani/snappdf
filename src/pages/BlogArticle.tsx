@@ -55,7 +55,7 @@ export default function BlogArticle() {
           dateModified: post.date,
           image: `${HOSTNAME}/og-image.png`,
           author: { '@type': 'Organization', name: 'iLike2PDF' },
-          publisher: { '@type': 'Organization', name: 'iLike2PDF', logo: { '@type': 'ImageObject', url: `${HOSTNAME}/ilike2pdf-logo.png` } },
+          publisher: { '@type': 'Organization', name: 'iLike2PDF', logo: { '@type': 'ImageObject', url: `${HOSTNAME}/ilike2pdf-logo.webp` } },
           mainEntityOfPage: url,
         }) }} />
       </Helmet>

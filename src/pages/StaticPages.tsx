@@ -888,7 +888,7 @@ function Contact() {
 /* ---------------- FAQ ---------------- */
 const FAQS: { q: string; a: ReactNode }[] = [
   { q: 'Are my files uploaded anywhere?', a: 'No. Every tool runs entirely in your browser. There is no server endpoint that receives your files — they never leave your device.' },
-  { q: 'Is iLike2PDF really free?', a: 'Yes, completely. There are no accounts, no paywalls, no premium tiers and no ads. It is open-source software.' },
+  { q: 'Is iLike2PDF really free?', a: 'Yes, 100% free. There are no accounts, no paywalls, and no subscriptions. Privacy-first, non-intrusive advertisements help support the project while keeping all document tools completely free for everyone.' },
   { q: 'Does it work offline?', a: 'Yes. iLike2PDF is a Progressive Web App. After your first visit it caches everything needed, so you can install it and use every tool with no connection.' },
   { q: 'How large a file can I process?', a: 'It depends on your device\'s available memory rather than any fixed limit. Most phones handle files up to ~50 MB comfortably; desktops can go much higher.' },
   { q: 'Can iLike2PDF compress a PDF without losing text?', a: 'Our Compress PDF tool re-rasterizes pages to shrink size, which flattens selectable text into images. For text-preserving optimization, try removing unused pages or images instead.' },

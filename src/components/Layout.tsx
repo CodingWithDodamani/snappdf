@@ -54,10 +54,10 @@ export function Layout() {
       {/* Top nav */}
       <header className="sticky top-0 z-50 glass border-b border-ink-200/50 dark:border-white/[0.06]">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 h-[4.5rem] flex items-center gap-3">
-          <Link to="/" className="flex items-center gap-2.5 font-display font-extrabold text-xl shrink-0 focus-ring rounded-xl">
-            <img src="/ilike2pdf-logo.png" width="40" height="40" className="h-10 w-10 rounded-xl object-contain shadow-md" alt="iLike2PDF Logo" />
-            <span className="tracking-tight">iLike<span className="gradient-text">2PDF</span></span>
-          </Link>
+<Link to="/" className="flex items-center gap-3 font-display font-extrabold text-xl shrink-0 focus-ring rounded-xl">
+             <img src="/favicon.webp" className="h-8 w-8" alt="iLike2PDF favicon" />
+             <span className="tracking-tight">iLike<span className="gradient-text">2PDF</span></span>
+           </Link>
 
           <nav className="hidden md:flex items-center gap-0.5 ml-6">
             {NAV.map((n) => (
@@ -173,10 +173,10 @@ function Footer() {
       <div className="relative section py-14">
         <div className="grid gap-10 md:grid-cols-6">
           <div className="md:col-span-2">
-            <Link to="/" className="flex items-center gap-2.5 font-display font-extrabold text-xl">
-              <img src="/ilike2pdf-logo.png" width="40" height="40" className="h-10 w-10 rounded-xl object-contain shadow" alt="iLike2PDF Logo" />
-              iLike<span className="gradient-text">2PDF</span>
-            </Link>
+<Link to="/" className="flex items-center gap-3 font-display font-extrabold text-xl">
+             <img src="/favicon.webp" className="h-8 w-8" alt="iLike2PDF favicon" />
+             <span className="tracking-tight">iLike<span className="gradient-text">2PDF</span></span>
+           </Link>
               <p className="text-sm text-ink-500 dark:text-ink-400 mt-4 max-w-xs leading-relaxed">
                Free document tools that run entirely in your browser. Zero uploads. Zero tracking. Works offline.
               </p>
