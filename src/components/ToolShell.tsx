@@ -1,6 +1,5 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronRight, ChevronDown, Shield, WifiOff, CheckCircle2, Lightbulb, BookOpen } from 'lucide-react'
+import { ChevronRight, Shield, WifiOff, CheckCircle2, Lightbulb, BookOpen } from 'lucide-react'
 import type { ToolDef } from '@/lib/types'
 import { CATEGORY_META } from '@/lib/tools'
 import { AdSense } from './AdSense'
@@ -12,7 +11,6 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: React.R
   const whatItDoes = tool.whatItDoes
   const howToUse = tool.howToUse
   const tips = tool.tips
-  const [openFaq, setOpenFaq] = useState<number | null>(null)
 
   const hasSubstantiveContent = Boolean(
     whatItDoes ||
@@ -114,10 +112,10 @@ export function ToolShell({ tool, children }: { tool: ToolDef; children: React.R
                   <BookOpen className="h-4 w-4 text-brand-500" /> Frequently Asked Questions
                 </h2>
                 <dl className="space-y-4">
-                  {faq.map((item) => (
-                    <div key={item.question}>
-                      <dt className="font-medium text-ink-600 dark:text-ink-300">{item.question}</dt>
-                      <dd className="text-sm text-ink-500 dark:text-ink-400">{item.answer}</dd>
+                  {faq.map((item, idx) => (
+                    <div key={idx}>
+                      <dt className="font-medium text-ink-600 dark:text-ink-300">{item.q}</dt>
+                      <dd className="text-sm text-ink-500 dark:text-ink-400">{item.a}</dd>
                     </div>
                   ))}
                 </dl>
